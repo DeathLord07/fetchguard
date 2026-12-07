@@ -1,0 +1,50 @@
+# CodeQL Code Scanning Configuration
+# https://docs.github.com/code-security/codeql-code-scanning/autoscaling-codeql-code-scanning-and-analysis/configuring-codeql-code-scanning
+
+# Controls when the action will run
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: 'every 2 weeks'
+
+# Initialize the CodeQL action
+permissions:
+  # Required for all actions
+  actions: read
+  contents: read
+  security-events: write
+
+# CodeQL settings
+codeql:
+  # Advanced setup - using a matrix to run CodeQL on multiple languages
+  # Learn more: https://docs.github.com/en/code-security/codeql-code-scanning/advanced-setup-for-codeql-code-scanning/using-a-matrix-to-run-codeql-code-scanning-for-multiple-languages
+  matrix:
+    include:
+      - language: python
+        # Enables all languages available in the spec
+        # Learn more: https://docs.github.com/en/code-security/codeql-code-scanning/supported-languages
+        folders: .
+        # Exclude .mds files from scanning
+        exclude:
+          - .mds
+          - .github/**
+          - tests/**
+          
+  # Build settings for Python
+  build:
+    # CodeQL does not require a build step for Python, but you can configure it if needed
+    # If you're using a custom build system, configure it here
+    # If no build step is configured, CodeQL will analyze the source files directly
+
+# Optional: Set up automatic dependabot security updates
+# (already configured in .github/dependabot/scheme.yml)
+
+# Optional: Configure alert triage
+alerts:
+  # Auto-close alerts that are not relevant
+  autoDismissPatterns:
+    - "*.mds"  # Auto-dismiss alerts for .mds files
+    - "*.md"   # Auto-dismiss alerts for regular markdown files
