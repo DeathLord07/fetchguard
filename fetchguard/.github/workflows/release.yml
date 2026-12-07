@@ -1,0 +1,47 @@
+name: FetchGuard Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+    branches: [ main ]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: fetchguard-dist
+
+      - name: Install release tools
+        run: pip install twine
+
+      - name: Validate distribution
+        run: twine check dist/*.tar.gz dist/*.whl
+
+      - name: Publish release
+        env:
+          TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
+        run: twine upload dist/*.tar.gz dist/*.whl
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "FetchGuard v${{ github.ref_name }}"
+          body: |
+            ### Changes
+            - Updated to FetchGuard v${{ github.ref_name }}
+            - See CHANGELOG.md for detailed changes
+            - Project: https://github.com/DeathLord07/fetchguard
+          draft: false
+          prerelease: false
