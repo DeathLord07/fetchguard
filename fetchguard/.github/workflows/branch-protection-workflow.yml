@@ -1,0 +1,24 @@
+# This workflow documents the branch protection rules that should be set on the main branch.
+# These rules should be configured manually in the GitHub repository settings.
+
+name: Branch Protection Documentation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  document_protection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Document branch protection requirements
+        run: |
+          echo "Recommended branch protection rules for main branch:"
+          echo "1. Require pull request reviews before merging"
+          echo "2. Require status checks to pass (lint, test, build)"
+          echo "3. Require linear history (no merge commits)"
+          echo "4. Include administrators"
+          echo "5. Require status checks to succeed before merging"
+          echo "6. Do not allow force pushes"
+          echo ""
+          echo "These rules should be configured in:"
+          echo "Repository Settings > Branch protection rules"

@@ -1,0 +1,15 @@
+# Dependabot auto-merge and version updates
+version: 2
+updates:
+  # Enable version updates for pip
+  - package-ecosystem: "pip"
+    directory: "/"
+    # not auto-merge to avoid breaking changes
+    # but will raise Dependabot alerts
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # don't auto-merge to allow manual review
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
