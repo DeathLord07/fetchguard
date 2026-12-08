@@ -16,6 +16,11 @@
 - **Description**: Expand file format recognition catalog with more formats and better detection
 - **Evidence**: 
   - V1 catalog expanded from ~50 to ~100 entries
+  - CLI stability tested: all commands functional offline
+  - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
+  - JSON output validated with json.tool
+  - SHA-256 digest verification confirmed working
+  - Catalog expansion does not break existing format detection
   - New format detection tests added
   - Coverage report generated
 - **Next actions**: 
