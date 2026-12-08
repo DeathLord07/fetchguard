@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.0.0"]
+requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
@@ -22,6 +22,9 @@ dev = [
 
 [project.scripts]
 fetchguard = "fetchguard.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fetchguard"]
 
 [tool.ruff]
 select = ["E", "F", "I", "T", "W"]
