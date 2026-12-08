@@ -1,153 +1,214 @@
 # FetchGuard
 
-## Production-Grade Python 3.13 CLI for Download File Inspection
+`FetchGuard` is a Python 3.13 command-line tool for inspecting downloaded files. It reports detected formats, extension mismatches, SHA-256 hashes, and supplied checksum evidence.
 
-**FetchGuard** helps users determine whether a downloaded file matches its claimed format and any supplied integrity evidence—without claiming files are safe.
+FetchGuard provides evidence—not a safety or authenticity guarantee.
 
-### Critical Philosophy
+## Key Principles
 
-FetchGuard **reports evidence; it does not declare files safe**. All results separate these concepts:
+- Format detection is not file validation.
+- A hash match does not establish authenticity or trust.
+- An unknown or unsupported check remains unknown rather than becoming a pass.
+- Local inspection and verification do not require network access.
+- Downloads use TLS verification, limits, timeouts, and temporary files.
+- Existing destination files are not overwritten unless explicitly requested.
 
-- Format detection ≠ Safety validation
-- Hash match ≠ Authenticity verification
-- Extension recognition ≠ File safety
+## Features
 
-### V1 Core Features (Completed)
+- Inspect local files for size, SHA-256, extension, and detected format
+- Warn about possible extension mismatches
+- Verify files against a supplied SHA-256 digest
+- Verify files against SHA-256 checksum manifests
+- Download files with configurable size and timeout limits
+- Protect existing destination files from accidental overwrite
+- Emit human-readable or JSON reports
+- Preserve distinct success, check-failure, operation-error, and usage-error exit codes
 
-| Command | Description |
-|---------|-------------|
-| fetchguard inspect FILE | Reports size, SHA-256, extension, detected format, extension mismatch warnings |
-| fetchguard verify --sha256 DIGEST FILE | Verifies file against expected digest; reports PASS/FAIL with both digests |
-| fetchguard verify FILE | Reports integrity not verified when no digest supplied |
-| fetchguard --version | Displays installed version |
-| fetchguard --json FILE | Machine-readable JSON output with versioned schema |
+## Requirements
 
-### Production Roadmap (17 Milestones)
+- Python 3.13 or newer
+- Hatchling for package builds
+- No runtime network access is required for local inspection or verification
 
-All roadmap tracking is maintained in Linear issues #1-17:
+## Installation
 
-| Issue # | Title | Status |
-|---------|-------|--------|
-| #1 | FetchGuard V1 Core Implementation | Completed |
-| #2 | Milestone 2: Checksum Verification | Completed |
-| #3 | Milestone 3: Safe Downloads | Completed |
-| #4 | Milestone 4: Recognition Catalog Expansion | Pending |
-| #5 | Milestone 5: Archive Inspection | Pending |
-| #7 | Milestone 7: Authenticity Verification | Pending |
-| #8 | Milestone 8: Operational Maturity | Pending |
-| #9 | Milestone 9: AI Coding-Agent Instructions | Pending |
-| #10 | Milestone 10: Definition of Done | Pending |
-| #11 | Milestone 11: Standing Instruction | Pending |
-| #12 | Milestone 12: Initial Implementation Checklist | Pending |
-| #13 | Milestone 13: CI and Release Requirements | Pending |
-| #15 | Milestone 15: Roadmap (Milestone 1) | Pending |
-| #16 | Milestone 16: Roadmap (Milestone 2) | Pending |
-| #17 | Milestone 17: Roadmap (Milestone 3) | Pending |
+From the repository root:
 
-### Repository Structure
+```bash
+python -m pip install -e .
+```
+
+This installs the `fetchguard` command.
+
+For development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+## Quick Start
+
+Inspect a file:
+
+```bash
+fetchguard inspect ./downloads/example.zip
+```
+
+Inspect and emit JSON:
+
+```bash
+fetchguard inspect ./downloads/example.zip --json
+```
+
+Verify a file against a SHA-256 digest:
+
+```bash
+fetchguard verify ./downloads/example.zip --sha256 64_CHARACTER_SHA256_DIGEST
+```
+
+Verify against a checksum manifest:
+
+```bash
+fetchguard verify ./downloads/example.zip --checksums SHA256SUMS
+```
+
+Verify without supplying evidence:
+
+```bash
+fetchguard verify ./downloads/example.zip
+```
+
+Download a file:
+
+```bash
+fetchguard fetch https://example.org/example.zip \
+  --output ./downloads/example.zip \
+  --sha256 64_CHARACTER_SHA256_DIGEST
+```
+
+Use `--overwrite` to replace an existing destination intentionally.
+
+## Command Reference
+
+| Command | Purpose |
+|---------|---------|
+| `fetchguard inspect FILE` | Report file size, SHA-256, detected format, and extension mismatch findings |
+| `fetchguard verify FILE` | Report that integrity evidence was not supplied |
+| `fetchguard verify FILE --sha256 DIGEST` | Verify the file against one SHA-256 digest |
+| `fetchguard verify FILE --checksums MANIFEST` | Verify the file against a SHA-256 manifest |
+| `fetchguard fetch URL --output FILE` | Stream a download to a destination |
+| `fetchguard --version` | Display the installed version |
+
+Run `fetchguard --help` or `fetchguard <command> --help` for command-specific options.
+
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Successful completion or inconclusive integrity verification |
+| `1` | A supplied check failed |
+| `2` | An operation or download error occurred |
+| `3` | Invalid input or usage |
+
+## JSON Output
+
+Commands support `--json` where documented:
+
+```bash
+fetchguard inspect ./downloads/example.zip --json
+fetchguard verify ./downloads/example.zip --sha256 64_CHARACTER_SHA256_DIGEST --json
+fetchguard fetch https://example.org/example.zip --output ./downloads/example.zip --json
+```
+
+JSON reports provide versioned, machine-readable results. Their exact schema should be considered unstable until a compatibility policy is established.
+
+## Download Security
+
+The `fetch` command supports:
+
+- Connection and read timeout configuration
+- Maximum download size limits
+- TLS certificate verification
+- Redirect reporting
+- Redaction of sensitive URL data
+- Rejection of existing destination files unless `--overwrite` is supplied
+- Temporary-file cleanup
+- Verification before the download is finalized
+- No automatic execution or extraction
+
+Review URL credentials and sensitive query parameters before using FetchGuard with private resources.
+
+## Repository Layout
 
 ```text
 fetchguard/
-├── .github/                    # GitHub automation
-│   ├── workflows/ci.yml       # CI: lint, test, build, coverage
-│   └── workflows/release.yml  # Release: build, validate, publish
-├── .mds                       # Production standards and conventions
-├── LICENSE                    # MIT License
-├── pyproject.toml             # Root package configuration
-├── README.md                # This file
-├── src/fetchguard/           # Core Python modules (8 files)
-│   ├── __init__.py
-│   ├── models.py             # Typed finding/report models
-│   ├── hashing.py            # Streaming SHA-256 computation
-│   ├── filetypes.py          # Magic signature format detection
-│   ├── checksums.py          # SHA-256SUMS manifest parsing
-│   ├── downloader.py         # HTTP streaming download (urllib)
-│   ├── reporting.py          # Human-readable & JSON output
-│   ├── cli.py                # argparse CLI (inspect/verify/fetch)
-│   └── config.py             # TOML user configuration
-├── tests/                    # Test suite (8 files)
-│   ├── unit/                 # Unit tests (7 files)
-│   │   ├── test_hashing.py
-│   │   ├── test_filetypes.py
-│   │   ├── test_checksums.py
-│   │   ├── test_models.py
-│   │   ├── test_cli.py
-│   │   └── ...\n   └── ...\n   └── ...\n
-│   └── integration/          # Integration tests (1 file)
-│       └── test_cli.py
-└── .github/workflows/         # GitHub Actions workflows
-    ├── ci.yml               # CI: lint, test, build, coverage
-    └── workflows/release.yml  # Release: build, validate, publish
-        - name: Create GitHub Release
-        uses: softprops/action-gh-release@c5428c7c0ba0489560e62c6d39b0d97e64d5e0f0
+├── fetchguard/
+│   ├── __main__.py
+│   ├── cli.py
+│   ├── checksums.py
+│   ├── config.py
+│   ├── downloader.py
+│   ├── filetypes.py
+│   ├── hashing.py
+│   ├── models.py
+│   └── reporting.py
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── pyproject.toml
+├── CHANGELOG.md
+├── SECURITY.md
+├── LICENSE
+└── README.md
 ```
 
-### CodeQL Security
+## Development
 
-- Alert #3 Fixed: softprops/action-gh-release pinned to commit SHA c5428c7c0ba0489560e62c6d39b0d97e64d5e0f0
-- GitHub Issue #7: CodeQL Alert #3 tracking created and closed
-- CodeQL scanning: Pass with pinned dependencies
-
-### First Release
-
-- Version: 0.1.0
-- CHANGELOG.md: Documents all notable changes
-- Git Tag: v0.1.0 marks the V1 Core Implementation release
-- Package: Installable via pip install -e .
-
-### Installation
+Run formatting, linting, type checks, and tests:
 
 ```bash
-# From PyPI (when published)
-pip install fetchguard
-
-# Or from source
-PYTHONPATH=/path/to/fetchguard/src python -m fetchguard.cli inspect <file>
+ruff format .
+ruff check .
+mypy fetchguard tests
+pytest
 ```
 
-### Quick Start
+Tests should use temporary directories and deterministic fixtures. Network behavior should be mocked rather than dependent on external services.
 
-```bash
-# Inspect a file
-fetchguard inspect ./downloads/installer.zip
+## Roadmap
 
-# Verify against a known digest
-fetchguard verify ./downloads/installer.zip --sha256 EXPECTED_DIGEST
+The initial implementation is version `0.1.0`.
 
-# Download and verify
-fetchguard fetch https://example.org/installer.zip \
-  --output ./downloads/installer.zip \
-  --sha256 EXPECTED_DIGEST
+The current release includes:
 
-# JSON output
-fetchguard inspect ./downloads/installer.zip --json
-```
+- Local file inspection
+- SHA-256 verification
+- Checksum-manifest verification
+- Secure HTTP downloads
+- Human and JSON output
+- Version and exit-code reporting
 
-### Security Principles
+Future work is tracked in GitHub Issues:
 
-1. Evidence before conclusions - Every result explains what was checked
-2. Unknown is valid - Unsupported checks reported as UNKNOWN
-3. Integrity ≠ authenticity - Hash match doesn't establish trustworthiness
-4. Detection ≠ validation - Format detection doesn't prove safety
-5. Offline-first - All local operations work without network access
-6. Secure defaults - No auto-overwrite, no silent TLS downgrade
-7. Reproducible behavior - Stable exit codes, JSON schema, documented behavior
+- [Recognition catalog expansion](https://github.com/DeathLord07/fetchguard/issues/5)
+- [Archive inspection](https://github.com/DeathLord07/fetchguard/issues/4)
+- [Policy configuration](https://github.com/DeathLord07/fetchguard/issues/8)
+- [Authenticity verification](https://github.com/DeathLord07/fetchguard/issues/9)
+- [Operational maturity](https://github.com/DeathLord07/fetchguard/issues/10)
+- [CI and release requirements](https://github.com/DeathLord07/fetchguard/issues/13)
 
-### Citation
+Milestone status should be read directly from the linked issues and may change as implementation progresses.
 
-@misc{FetchGuard2026,
-  title   = {FetchGuard: Production-Grade Python CLI for Download File Inspection},
-  author  = {DeathLord07},
-  year    = {2026},
-  note    = {Production-grade Python 3.13 CLI that inspects downloaded files,
-             detects format mismatches, verifies checksums, and reports integrity
-             evidence without claiming files are safe}
+## Reporting Security Issues
 
-### Contact & Support
+Please follow the [security policy](https://github.com/DeathLord07/fetchguard/blob/main/SECURITY.md).
 
-- GitHub: https://github.com/DeathLord07/fetchguard
-- Linear: Production roadmap tracking
-- Issues: Use GitHub Issues for bug reports and feature requests
-- Security: Report security vulnerabilities via the GitHub Security Advisory page
-EOF
-",
+Do not use public GitHub issues for reports containing sensitive vulnerability details.
+
+## Contributing
+
+Contributions are welcome. Please keep changes focused, add tests for normal and failure paths, and avoid unsupported claims that a file is safe or authentic.
+
+## License
+
+FetchGuard is licensed under the [MIT License](https://github.com/DeathLord07/fetchguard/blob/main/LICENSE).
