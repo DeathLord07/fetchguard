@@ -6,6 +6,51 @@
 - **Related GitHub Issues**: #1-3
 - **Related Linear Issues**: #1-3 completed
 - **Status**: V1 functionality working offline, JSON output, exit codes, all 8 core modules
+- **Release**: FetchGuard v0.1.0 published on 2026-12-08
+
+## Incomplete Tasks
+
+### Milestone 4: Recognition Catalog Expansion
+- **Status**: Pending
+- **Description**: Expand file format recognition catalog with more formats and better detection
+- **Evidence**: None yet
+- **Next actions**: Audit the initial detection library and its behavior; add tested cases for the V1 recognition targets; document actual coverage and limitations; handle unknown and ambiguous formats explicitly; add optional `libmagic` support only if installation and behavior are manageable
+- **Linear issue**: #4
+
+### Milestone 5: Archive Inspection
+- **Status**: Pending
+- **Description**: Implement archive inspection feature
+- **Evidence**: None yet
+- **Next actions**: Add read-only listing and basic archive metadata inspection; add resource limits and path-safety findings; test malicious-looking paths and high resource usage; keep extraction out of scope unless separately designed and reviewed
+- **Linear issue**: #5
+
+### Milestone 6: Policy Configuration
+- **Status**: Pending
+- **Description**: Add TOML policy loading, policy schema, defaults, and validation
+- **Evidence**: None yet
+- **Next actions**: Add TOML policy loading, policy schema, defaults, and validation; support required checks and maximum sizes; explain every enforcement decision in the report; add policy compatibility tests
+- **Linear issue**: #6
+
+### Milestone 7: Authenticity Verification
+- **Status**: Pending
+- **Description**: Choose one well-scoped ecosystem or signature workflow before implementation
+- **Evidence**: None yet
+- **Next actions**: Choose one well-scoped ecosystem or signature workflow before implementation; use established, maintained tools and protocols; define key or identity trust configuration; report exactly what identity was verified and against what trust source; keep signature failure, missing signature, and unsupported signature distinct; add security review and extensive tests
+- **Linear issue**: #7
+
+### Milestone 8: Operational Maturity
+- **Status**: Pending
+- **Description**: Improve release automation; add a supported-version policy; establish dependency update and vulnerability response processes; consider SBOMs and release attestations
+- **Evidence**: None yet
+- **Next actions**: Improve release automation; add a supported-version policy; establish dependency update and vulnerability response processes; consider SBOMs and release attestations
+- **Linear issue**: #8
+
+### Milestone 9: AI Coding-Agent Instructions
+- **Status**: Pending
+- **Description**: Work on one milestone at a time; do not attempt to implement the entire roadmap in one change
+- **Evidence**: None yet
+- **Next actions**: Work on one milestone at a time; do not attempt to implement the entire roadmap in one change; keep changes focused; add tests alongside new behavior; preserve established public interfaces; use standard-library functionality when it is adequate; explain and justify every new runtime dependency; keep CLI handlers thin and business logic independently testable; treat files, URLs, headers, manifests, and archive metadata as untrusted input; do not execute, install, or extract downloaded files; do not add external network lookups unless explicitly requested; do not claim a file is safe; do not silently skip checks or weaken TLS verification
+- **Linear issue**: #9
 
 ## Incomplete Tasks
 

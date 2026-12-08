@@ -375,6 +375,24 @@
 - **Production standards**: .mds updated
 - **Linear issues**: #1-3
 - **GitHub issues**: #1-3
+### Date: 2026-12-08
+- **Event**: FetchGuard v0.1.0 Release
+- **Actions**: Published first stable release of FetchGuard CLI tool
+- **Files updated**: .github/workflows/release.yml (fixed action-gh-release dependency), created git tag v0.1.0, published draft release
+- **Git commits**: 8181dfe Update action-gh-release to v2, v0.1.0 tag creation
+- **Linear issues**: #1-3 completed
+- **GitHub issues**: #1-3 completed
+- **GitHub Actions**: Release workflow fixed and verified
+- **CodeQL**: Code scanning verified pass
+- **Production standards**: Production documentation updated
+
+- **Linear issues**: #1-3
+- **GitHub issues**: #1-3
+- **GitHub Actions**: GitHub Actions improved
+- **CodeQL**: CodeQL improved
+- **Production standards**: .mds updated
+- **Linear issues**: #1-3
+- **GitHub issues**: #1-3
 
 ### Date: 2024-01-05
 - **Event**: AGENTS.md
