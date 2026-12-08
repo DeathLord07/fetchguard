@@ -156,6 +156,9 @@ _KNOWN_SIGNATURES = {
     b"\xfd7zXZ\x00": "xz",
     b"LZ4": "lz4",
     b"Zstandard": "zstd",
+    b"\\x42\\x5a\\x68": "bzip2",
+    b"\\x28\\xb5\\x2f\\xfd": "tar",
+    b"TAR\\0": "tar",
 }
 
 

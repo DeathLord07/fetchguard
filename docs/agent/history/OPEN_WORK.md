@@ -74,10 +74,21 @@
 - **Linear issue**: #4
 
 ### Milestone 5: Archive Inspection
-- **Status**: Pending
+- **Status**: In Progress
 - **Description**: Implement archive inspection feature
-- **Evidence**: None yet
-- **Next actions**: Add read-only listing and basic archive metadata inspection; add resource limits and path-safety findings; test malicious-looking paths and high resource usage; keep extraction out of scope unless separately designed and reviewed
+- **Evidence**: 
+  - Development branch ready with milestone 4 complete
+  - V1_RECOGNITION_CATALOG expanded to 69 entries including archive formats
+  - Archive formats supported: .zip, .tar, .gz, .7z, .rar, .xz, .bz2, .zst, .tar.gz, .ace, .jar, .war, .ear, .apk, .iso, .img
+  - Archive detection signatures enhanced: bzip2, tar added to _KNOWN_SIGNATURES
+  - CLI stability tested: all commands functional offline
+  - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
+  - JSON output validated with json.tool
+- **Next actions**: 
+  - Add read-only listing and basic archive metadata inspection
+  - Add resource limits and path-safety findings
+  - Test malicious-looking paths and high resource usage
+  - Keep extraction out of scope unless separately designed and reviewed
 - **Linear issue**: #5
 
 ### Milestone 6: Policy Configuration
