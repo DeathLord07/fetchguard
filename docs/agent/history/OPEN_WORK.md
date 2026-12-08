@@ -93,10 +93,18 @@
 - **Linear issue**: #5
 
 ### Milestone 6: Policy Configuration
-- **Status**: Pending
+- **Status**: In Progress
 - **Description**: Add TOML policy loading, policy schema, defaults, and validation
-- **Evidence**: None yet
-- **Next actions**: Add TOML policy loading, policy schema, defaults, and validation; support required checks and maximum sizes; explain every enforcement decision in the report; add policy compatibility tests
+- **Evidence**: 
+  - Development branch ready with milestones 4-5 complete
+  - V1_RECOGNITION_CATALOG expanded to 69 entries
+  - Archive inspection implementation complete
+  - CLI stability tested
+- **Next actions**: 
+  - Add TOML policy loading, policy schema, defaults, and validation
+  - Support required checks and maximum sizes
+  - Explain every enforcement decision in the report
+  - Add policy compatibility tests
 - **Linear issue**: #6
 
 ### Milestone 7: Authenticity Verification
