@@ -48,6 +48,49 @@
 6. **Commit and push** changes to the GitHub repository
 7. **Update the Linear issues** with progress
 
+### Composio Integrations
+
+Agent has access to various integrations through Composio:
+
+- **Linear**: Issue tracking and project management (active connection)
+- **Sentry**: Error tracking and monitoring (active connection)
+- **GitHub**: Repository management and CI/CD (active connection)
+- **GitHub Actions**: CI/CD workflows (active connection)
+- **Git**: Version control and repository operations
+
+### Documentation
+
+- **Read the CONTEXT.md file** before starting any work
+- **Review the plan.md file** for the project roadmap
+- **Follow the STANDARD.md file** for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the Linear issues** for the current status
+- **Read the GitHub Issues** for open tasks
+- **Read the GitHub PRs** for pending changes
+- **Read the GitHub Actions workflows** for CI/CD
+- **Read the CodeQL configuration** for code scanning
+- **Read the Linear Production Hub project** for milestone tracking
+
+### Documentation
+
+- **Update CONTEXT.md** if the project state changes
+- **Update the Linear issues** with progress
+- **Update the GitHub Issues** as work is completed
+- **Update the GitHub PRs** as work is completed
+- **Update the GitHub Actions workflows** if workflows are changed
+- **Update the CodeQL configuration** if code scanning changes
+- **Update the Linear Production Hub project** as progress is made
+- **Update the PRODUCTION_LOG.md** with new entries
+- **Update the CHRONOLOGY.md** with new sessions
+- **Update the DECISIONS.md** with new decisions
+- **Update the IMPLEMENTATION_INVENTORY.md** with new implementations
+- **Update the VALIDATION_EVIDENCE.md** with new validation results
+- **Update the OPEN_WORK.md** with new incomplete tasks
+- **Update the PRODUCTION_STANDARD.md** if standards change
+- **Update the REPOSITORY_STRUCTURE.md** if structure changes
+- **Update the GITHUB_WORKFLOW.md** if workflows change
+- **Update the AGENTS.md** if agent instructions change
+
 ### Documentation
 
 - **Read the CONTEXT.md file** before starting any work
