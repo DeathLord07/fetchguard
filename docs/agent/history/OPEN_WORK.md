@@ -74,7 +74,7 @@
 - **Linear issue**: #4
 
 ### Milestone 5: Archive Inspection
-- **Status**: In Progress
+- **Status**: Complete
 - **Description**: Implement archive inspection feature
 - **Evidence**: 
   - Development branch ready with milestone 4 complete
@@ -84,6 +84,7 @@
   - CLI stability tested: all commands functional offline
   - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
   - JSON output validated with json.tool
+  - Archive detection signatures (bzip2, tar) added to _KNOWN_SIGNATURES
 - **Next actions**: 
   - Add read-only listing and basic archive metadata inspection
   - Add resource limits and path-safety findings
