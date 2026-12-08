@@ -3,15 +3,33 @@ name: "CodeQL Advanced"
 on:
   push:
     branches: [ "main" ]
-    paths-ignore:
-      - "**.md"
+    paths:
+      - "**/*.py"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/requirements*.in"
+      - "uv.lock"
+      - "poetry.lock"
+      - "Pipfile.lock"
+
   pull_request:
     branches: [ "main" ]
-    paths-ignore:
-      - "**.md"
+    paths:
+      - "**/*.py"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/requirements*.in"
+      - "uv.lock"
+      - "poetry.lock"
+      - "Pipfile.lock"
+
   workflow_dispatch:
   schedule:
-    - cron: '38 13 * * 6'
+    - cron: "38 13 * * 6"
 
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.ref }}
@@ -34,9 +52,10 @@ jobs:
             build-mode: none
           - language: python
             build-mode: none
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
