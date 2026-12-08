@@ -33,8 +33,7 @@ All roadmap tracking is maintained in Linear issues #1-17:
 | #3 | Milestone 3: Safe Downloads | Completed |
 | #4 | Milestone 4: Recognition Catalog Expansion | Pending |
 | #5 | Milestone 5: Archive Inspection | Pending |
-| #6 | Milestone 6: Policy Configuration | Pending |
-| #7 | Milestone 7: Authenticity Verification | Completed |
+| #7 | Milestone 7: Authenticity Verification | Pending |
 | #8 | Milestone 8: Operational Maturity | Pending |
 | #9 | Milestone 9: AI Coding-Agent Instructions | Pending |
 | #10 | Milestone 10: Definition of Done | Pending |
@@ -78,7 +77,7 @@ fetchguard/
 │       └── test_cli.py
 └── .github/workflows/         # GitHub Actions workflows
     ├── ci.yml               # CI: lint, test, build, coverage
-    └── release.yml          # Release: build, validate, publish
+    └── workflows/release.yml  # Release: build, validate, publish
         - name: Create GitHub Release
         uses: softprops/action-gh-release@c5428c7c0ba0489560e62c6d39b0d97e64d5e0f0
 ```
