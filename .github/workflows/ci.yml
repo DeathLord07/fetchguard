@@ -2,9 +2,30 @@ name: FetchGuard CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main" ]
+    paths:
+      - "**/*.py"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/requirements*.in"
+      - "uv.lock"
+      - "poetry.lock"
+      - "Pipfile.lock"
+
   pull_request:
-    branches: [ main ]
+    branches: [ "main" ]
+    paths:
+      - "**/*.py"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "pyproject.toml"
+      - "**/requirements*.txt"
+      - "**/requirements*.in"
+      - "uv.lock"
+      - "poetry.lock"
+      - "Pipfile.lock"
 
 permissions:
   contents: read
