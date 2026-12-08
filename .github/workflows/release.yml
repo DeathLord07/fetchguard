@@ -34,7 +34,7 @@ jobs:
         run: twine upload dist/*
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@c5428c7c0ba0489560e62c6d39b0d97e64d5e0f0
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: "FetchGuard ${{ github.ref_name }}"
