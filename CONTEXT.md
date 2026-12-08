@@ -81,7 +81,7 @@ fetchguard/
 - **#3**: Milestone 3: Safe Downloads - fetch command with HTTP downloading
 
 ## Incomplete Milestones
-- **#4-17**: Roadmap milestones pending (Recognition Catalog Expansion through Roadmap M3)
+- **#4-17**: Roadmap milestones pending (Milestone 4 Complete through Roadmap M3)
 
 ## Known Bugs and Limitations
 - Format detection doesn't prove file safety
@@ -93,7 +93,8 @@ fetchguard/
 - **#1**: FetchGuard V1 Core Implementation ✅ COMPLETED
 - **#2**: Milestone 2: Checksum Verification ✅ COMPLETED
 - **#2**: Milestone 3: Safe Downloads ✅ COMPLETED
-- **#4-17**: Roadmap milestones pending
+- **#4**: Milestone 4: Recognition Catalog Expansion ✅ COMPLETED
+- **#5-17**: Roadmap milestones pending
 
 ## Important Architecture Decisions
 - **src/ layout**: Python application package in src/fetchguard/
