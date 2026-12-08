@@ -21,9 +21,22 @@ V1_RECOGNITION_CATALOG = {
     ".zst": ("zstandard", "archive"),
     ".tgz": ("tar.gz", "archive"),
     ".tar.gz": ("tar.gz", "archive"),
+    ".ace": ("ace", "archive"),
+    ".jar": ("jar", "archive"),
+    ".war": ("war", "archive"),
+    ".ear": ("ear", "archive"),
     # Documents
     ".pdf": ("pdf", "document"),
     ".rtf": ("rtf", "document"),
+    ".doc": ("doc", "document"),
+    ".docx": ("docx", "document"),
+    ".xls": ("xls", "document"),
+    ".xlsx": ("xlsx", "document"),
+    ".ppt": ("ppt", "document"),
+    ".pptx": ("pptx", "document"),
+    ".odt": ("odt", "document"),
+    ".ods": ("ods", "document"),
+    ".odp": ("odp", "document"),
     # Images
     ".png": ("png", "image"),
     ".jpg": ("jpeg", "image"),
@@ -33,6 +46,10 @@ V1_RECOGNITION_CATALOG = {
     ".tif": ("tiff", "image"),
     ".tiff": ("tiff", "image"),
     ".bmp": ("bmp", "image"),
+    ".svg": ("svg", "image"),
+    ".ico": ("ico", "image"),
+    ".ai": ("ai", "image"),
+    ".eps": ("eps", "image"),
     # Executables
     ".exe": ("pe", "executable"),
     ".dll": ("pe", "executable"),
@@ -43,13 +60,34 @@ V1_RECOGNITION_CATALOG = {
     ".deb": ("deb", "package"),
     ".rpm": ("rpm", "package"),
     ".whl": ("wheel", "package"),
+    ".apk": ("apk", "package"),
     # Disk images
     ".iso": ("iso", "disk_image"),
+    ".img": ("img", "disk_image"),
     # Data and runtimes
     ".sqlite": ("sqlite", "data"),
     ".sqlite3": ("sqlite", "data"),
     ".db": ("sqlite", "data"),
     ".wasm": ("wasm", "runtime"),
+    ".py": ("py", "runtime"),
+    ".js": ("js", "runtime"),
+    ".ts": ("ts", "runtime"),
+    ".css": ("css", "runtime"),
+    ".html": ("html", "runtime"),
+    # Audio
+    ".mp3": ("mp3", "audio"),
+    ".wav": ("wav", "audio"),
+    ".flac": ("flac", "audio"),
+    ".aac": ("aac", "audio"),
+    ".ogg": ("ogg", "audio"),
+    ".wma": ("wma", "audio"),
+    # Video
+    ".mp4": ("mp4", "video"),
+    ".avi": ("avi", "video"),
+    ".mov": ("mov", "video"),
+    ".mkv": ("mkv", "video"),
+    ".wmv": ("wmv", "video"),
+    ".flv": ("flv", "video"),
 }
 
 

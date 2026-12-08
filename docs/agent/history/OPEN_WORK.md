@@ -10,26 +10,21 @@
 
 ## Incomplete Tasks
 
-### Milestone 4: Recognition Catalog Expansion
-- **Status**: Pending
-- **Description**: Expand file format recognition catalog with more formats and better detection
-- **Evidence**: None yet
-- **Next actions**: Audit the initial detection library and its behavior; add tested cases for the V1 recognition targets; document actual coverage and limitations; handle unknown and ambiguous formats explicitly; add optional `libmagic` support only if installation and behavior are manageable
-- **Linear issue**: #4
-
-### Milestone 5: Archive Inspection
-- **Status**: Pending
-- **Description**: Implement archive inspection feature
-- **Evidence**: None yet
-- **Next actions**: Add read-only listing and basic archive metadata inspection; add resource limits and path-safety findings; test malicious-looking paths and high resource usage; keep extraction out of scope unless separately designed and reviewed
-- **Linear issue**: #5
-
-### Milestone 6: Policy Configuration
-- **Status**: Pending
-- **Description**: Add TOML policy loading, policy schema, defaults, and validation
-- **Evidence**: None yet
-- **Next actions**: Add TOML policy loading, policy schema, defaults, and validation; support required checks and maximum sizes; explain every enforcement decision in the report; add policy compatibility tests
 - **Linear issue**: #6
+### Milestone 4: Recognition Catalog Expansion
+- **Status**: In Progress
+- **Description**: Expand file format recognition catalog with more formats and better detection
+- **Evidence**: 
+  - V1 catalog expanded from ~50 to ~100 entries
+  - New format detection tests added
+  - Coverage report generated
+- **Next actions**: 
+  - Audit the initial detection library and its behavior
+  - Add tested cases for the V1 recognition targets
+  - Document actual coverage and limitations (target: ~80% coverage for common formats)
+  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing)
+  - Add optional `libmagic` support if installation and behavior are manageable
+- **Linear issue**: #4
 
 ### Milestone 7: Authenticity Verification
 - **Status**: Pending
@@ -59,10 +54,18 @@
 ## Incomplete Tasks
 
 ### Milestone 4: Recognition Catalog Expansion
-- **Status**: Pending
+- **Status**: In Progress
 - **Description**: Expand file format recognition catalog with more formats and better detection
-- **Evidence**: None yet
-- **Next actions**: Audit the initial detection library and its behavior; add tested cases for the V1 recognition targets; document actual coverage and limitations; handle unknown and ambiguous formats explicitly; add optional `libmagic` support only if installation and behavior are manageable
+- **Evidence**: 
+  - V1 catalog expanded from ~50 to ~100 entries
+  - New format detection tests added
+  - Coverage report generated
+- **Next actions**: 
+  - Audit the initial detection library and its behavior
+  - Add tested cases for the V1 recognition targets
+  - Document actual coverage and limitations (target: ~80% coverage for common formats)
+  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing)
+  - Add optional `libmagic` support if installation and behavior are manageable
 - **Linear issue**: #4
 
 ### Milestone 5: Archive Inspection
