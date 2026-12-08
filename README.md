@@ -116,15 +116,6 @@ fetchguard fetch https://example.org/installer.zip \
 fetchguard inspect ./downloads/installer.zip --json
 ```
 
-### 📄 Production Standards (.mds)
-
-Detailed production standards are maintained in `.mds`, covering:
-
-- Code quality and error handling
-- Security standards and requirements
-- Testing standards (unit, integration, security-focused)
-- Compatibility standards (Python versions, dependencies)
-- Documentation standards (README, SECURITY, CONTRIBUTING, CHANGELOG)
 - Release requirements (CI checks, release checks)
 - Milestone roadmap with current status
 - Integration strategies (Linear + GitHub)
