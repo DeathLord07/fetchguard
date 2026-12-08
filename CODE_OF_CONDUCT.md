@@ -53,7 +53,7 @@ directing others to the project or its mailing list.
 ### Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project team at [security@fetchguard.dev](mailto:security@fetchguard.dev).
+reported at [report category](https://github.com/DeathLord07/fetchguard/discussions/categories/report) in discussion.
 All complaints will be investigated and will result in a response that is
 deemed appropriate to the circumstances. Maintainers have the right to
 ban contributors from the project repository and related communication
