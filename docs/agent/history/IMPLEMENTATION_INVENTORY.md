@@ -119,9 +119,7 @@
 
 ### Pending Features
 - Milestone 4: Recognition Catalog Expansion
-- Milestone 2: Checksum Verification
-- Milestone 3: Safe Downloads
-- Milestones #4-17: Roadmap milestones
+- Milestones #5-17: Roadmap milestones
 
 ### Known Limitations
 - Format detection doesn't prove file safety
@@ -132,6 +130,4 @@
 
 ### Future Implementation Plan
 - Milestone 4: Recognition Catalog Expansion
-- Milestone 2: Checksum Verification (already completed)
-- Milestone 3: Safe Downloads (already completed)
-- Milestones #4-17: Roadmap milestones
+- Milestones #5-17: Roadmap milestones
