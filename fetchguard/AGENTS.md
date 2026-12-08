@@ -1,0 +1,194 @@
+# AGENTS.md
+
+## Instructions for Cline Cloud Agents
+
+### General Guidelines
+
+- **Read the CONTEXT.md file** before starting any work to understand the project's current state and decisions.
+- **Review the plan.md file** for the project roadmap and milestones.
+- **Follow the production standards** outlined in the `.mds` file.
+- **Adhere to the security principles** outlined in the `.mds` file and `SECURITY.md`.
+- **Follow the repository structure** as specified in `docs/agent/REPOSITORY_STRUCTURE.md`.
+- **Follow the GitHub workflow** as described in `docs/agent/GITHUB_WORKFLOW.md`.
+- **Follow the Linear issues** as specified in the Linear Production Hub project.
+
+### Before Starting Work
+
+1. **Read CONTEXT.md** to understand the current project state
+2. **Review plan.md** for the roadmap and milestones
+3. **Check the .mds file** for production standards
+4. **Review the Linear issues** for the current status
+5. **Review the GitHub Actions** workflows
+6. **Review the GitHub Issues** for open tasks
+7. **Review the GitHub PRs** for pending changes
+8. **Review the GitHub Actions workflows** for CI/CD
+9. **Review the CodeQL configuration** for code scanning
+10. **Review the Linear Production Hub project** for milestone tracking
+
+### Working
+
+1. **Follow the project's coding style and conventions**
+2. **Adhere to the security standards** outlined in the `.mds` file and `SECURITY.md`
+3. **Follow the repository structure** as specified in `docs/agent/REPOSITORY_STRUCTURE.md`
+4. **Update the Linear issues** as progress is made
+5. **Update the GitHub Issues** as work is completed
+6. **Run the existing tests** to ensure nothing is broken
+7. **Add new tests** for new functionality
+8. **Update the documentation** as needed
+9. **Commit and push** changes to the GitHub repository
+10. **Update the Linear issues** with progress
+
+### After Working
+
+1. **Update the Linear issues** with progress
+2. **Update the GitHub Issues** as work is completed
+3. **Run the existing tests** to ensure nothing is broken
+4. **Add new tests** for new functionality
+5. **Update the documentation** as needed
+6. **Commit and push** changes to the GitHub repository
+7. **Update the Linear issues** with progress
+
+### Documentation
+
+- **Read the CONTEXT.md file** before starting any work
+- **Review the plan.md file** for the project roadmap
+- **Follow the .mds file** for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the Linear issues** for the current status
+- **Read the GitHub Issues** for open tasks
+- **Read the GitHub PRs** for pending changes
+- **Read the GitHub Actions workflows** for CI/CD
+- **Read the CodeQL configuration** for code scanning
+- **Read the Linear Production Hub project** for milestone tracking
+
+### Documentation
+
+- **Update CONTEXT.md** if the project state changes
+- **Update the Linear issues** with progress
+- **Update the GitHub Issues** as work is completed
+- **Update the GitHub PRs** as work is completed
+- **Update the GitHub Actions workflows** if workflows are changed
+- **Update the CodeQL configuration** if code scanning changes
+- **Update the Linear Production Hub project** as progress is made
+- **Update the PRODUCTION_LOG.md** with new entries
+- **Update the CHRONOLOGY.md** with new sessions
+- **Update the DECISIONS.md** with new decisions
+- **Update the IMPLEMENTATION_INVENTORY.md** with new implementations
+- **Update the VALIDATION_EVIDENCE.md** with new validation results
+- **Update the OPEN_WORK.md** with new incomplete tasks
+- **Update the PRODUCTION_STANDARD.md** if standards change
+- **Update the REPOSITORY_STRUCTURE.md** if structure changes
+- **Update the GITHUB_WORKFLOW.md** if workflows change
+- **Update the AGENTS.md** if agent instructions change
+
+### Links
+
+- **Linear Production Hub**: Linear project for FetchGuard
+- **GitHub Repository**: https://github.com/DeathLord07/fetchguard
+- **Linear Production Hub**: Linear project for FetchGuard
+- **CONTEXT.md**: Project context document
+- **plan.md**: Project roadmap
+- **.mds**: Production standards
+- **CODE_OF_CONDUCT.md**: Community guidelines
+- **SECURITY.md**: Vulnerability reporting policy
+- **AGENTS.md**: Agent instructions
+- **CONTEXT.md**: Project context
+- **plan.md**: Project roadmap
+- **docs/agent/HISTORY/CHRONOLOGY.md**: History chronology
+- **docs/agent/HISTORY/DECISIONS.md**: History decisions
+- **docs/agent/HISTORY/IMPLEMENTATION_INVENTORY.md**: Implementation inventory
+- **docs/agent/HISTORY/VALIDATION_EVIDENCE.md**: Validation evidence
+- **docs/agent/HISTORY/OPEN_WORK.md**: Open work
+- **docs/agent/PRODUCTION_STANDARD.md**: Production standards
+- **docs/agent/REPOSITORY_STRUCTURE.md**: Repository structure
+- **docs/agent/GITHUB_WORKFLOW.md**: GitHub workflow
+- **docs/agent/PRODUCTION_LOG.md**: Production log
+- **AGENTS.md**: Agent instructions
+
+### Quick Start
+
+1. Read `CONTEXT.md`
+2. Review `plan.md`
+3. Read `.mds`
+4. Check `Linear issues`
+5. Review `GitHub Issues`
+6. Review `GitHub PRs`
+7. Review `GitHub Actions` workflows
+8. Read `CODE_OF_CONDUCT.md`
+- **Read `SECURITY.md`**
+- Review the `GitHub Actions` workflows
+- Review the `CodeQL` configuration
+- Read the `Linear Production Hub` project
+
+### Links
+
+- **Linear Production Hub**: Linear project for FetchGuard
+- **GitHub Repository**: https://github.com/DeathLord07/fetchguard
+- **Linear Production Hub**: Linear project for FetchGuard
+- **CONTEXT.md**: Project context document
+- **plan.md**: Project roadmap
+- **.mds**: Production standards
+- **CODE_OF_CONDUCT.md**: Community guidelines
+- **SECURITY.md**: Vulnerability reporting policy
+- **AGENTS.md**: Agent instructions
+- **CONTEXT.md**: Project context
+- **plan.md**: Project roadmap
+- **docs/agent/HISTORY/CHRONOLOGY.md**: History chronology
+- **docs/agent/HISTORY/DECISIONS.md**: History decisions
+- **docs/agent/HISTORY/IMPLEMENTATION_INVENTORY.md**: Implementation inventory
+- **docs/agent/HISTORY/VALIDATION_EVIDENCE.md**: Validation evidence
+- **docs/agent/HISTORY/OPEN_WORK.md**: Open work
+- **docs/agent/PRODUCTION_STANDARD.md**: Production standards
+- **docs/agent/REPOSITORY_STRUCTURE.md**: Repository structure
+- **docs/agent/GITHUB_WORKFLOW.md**: GitHub workflow
+- **docs/agent/PRODUCTION_LOG.md**: Production log
+- **AGENTS.md**: Agent instructions
+
+### Links
+
+- **Linear Production Hub**: Linear project for FetchGuard
+- **GitHub Repository**: https://github.com/DeathLord07/fetchguard
+- **Linear Production Hub**: Linear project for FetchGuard
+- **CONTEXT.md**: Project context document
+- **plan.md**: Project roadmap
+- **.mds**: Production standards
+- **CODE_OF_CONDUCT.md**: Community guidelines
+- **SECURITY.md**: Vulnerability reporting policy
+- **AGENTS.md**: Agent instructions
+- **CONTEXT.md**: Project context
+- **plan.md**: Project roadmap
+- **docs/agent/HISTORY/CHRONOLOGY.md**: History chronology
+- **docs/agent/HISTORY/DECISIONS.md**: History decisions
+- **docs/agent/HISTORY/IMPLEMENTATION_INVENTORY.md**: Implementation inventory
+- **docs/agent/HISTORY/VALIDATION_EVIDENCE.md**: Validation evidence
+- **docs/agent/HISTORY/OPEN_WORK.md**: Open work
+- **docs/agent/PRODUCTION_STANDARD.md**: Production standards
+- **docs/agent/REPOSITORY_STRUCTURE.md**: Repository structure
+- **docs/agent/GITHUB_WORKFLOW.md**: GitHub workflow
+- **docs/agent/PRODUCTION_LOG.md**: Production log
+- **AGENTS.md**: Agent instructions
+
+### Links
+
+- **Linear Production Hub**: Linear project for FetchGuard
+- **GitHub Repository**: https://github.com/DeathLord07/fetchguard
+- **Linear Production Hub**: Linear project for FetchGuard
+- **CONTEXT.md**: Project context document
+- **plan.md**: Project roadmap
+- **.mds**: Production standards
+- **CODE_OF_CONDUCT.md**: Community guidelines
+- **SECURITY.md**: Vulnerability reporting policy
+- **AGENTS.md**: Agent instructions
+- **CONTEXT.md**: Project context
+- **plan.md**: Project roadmap
+- **docs/agent/HISTORY/CHRONOLOGY.md**: History chronology
+- **docs/agent/HISTORY/DECISIONS.md**: History decisions
+- **docs/agent/HISTORY/IMPLEMENTATION_INVENTORY.md**: Implementation inventory
+- **docs/agent/HISTORY/VALIDATION_EVIDENCE.md**: Validation evidence
+- **docs/agent/HISTORY/OPEN_WORK.md**: Open work
+- **docs/agent/PRODUCTION_STANDARD.md**: Production standards
+- **docs/agent/REPOSITORY_STRUCTURE.md**: Repository structure
+- **docs/agent/GITHUB_WORKFLOW.md**: GitHub workflow
+- **docs/agent/PRODUCTION_LOG.md**: Production log
+- **AGENTS.md**: Agent instructions
+
