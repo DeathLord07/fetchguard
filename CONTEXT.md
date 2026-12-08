@@ -81,7 +81,6 @@ fetchguard/
 - **#3**: Milestone 3: Safe Downloads - fetch command with HTTP downloading
 
 ## Incomplete Milestones
-- **#4-5**: Roadmap milestones pending (Milestone 4 Complete through Milestone 5 In Progress)
 - **#6-17**: Roadmap milestones pending (Policy Configuration through Roadmap M3)
 
 ## Known Bugs and Limitations
@@ -93,9 +92,9 @@ fetchguard/
 ## Current GitHub Issues and PRs
 - **#1**: FetchGuard V1 Core Implementation ✅ COMPLETED
 - **#2**: Milestone 2: Checksum Verification ✅ COMPLETED
-- **#2**: Milestone 3: Safe Downloads ✅ COMPLETED
+- **#3**: Milestone 3: Safe Downloads ✅ COMPLETED
 - **#4**: Milestone 4: Recognition Catalog Expansion ✅ COMPLETED
-- **#5**: Milestone 5: Archive Inspection In Progress
+- **#5**: Milestone 5: Archive Inspection ✅ COMPLETED
 - **#6-17**: Roadmap milestones pending
 
 ## Important Architecture Decisions
