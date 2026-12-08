@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A Python 3.13 CLI tool for inspecting downloaded files, detecting format mismatches, and verifying checksums"
 requires-python = ">=3.13"
 license = {text = "MIT"}
-keywords = "security, inspection, checksum, file-type detection"
+keywords = ["security, inspection, checksum, file-type detection"]
 
 [project.optionalDependencies]
 dev = [
