@@ -1,6 +1,13 @@
 """Unit tests for FetchGuard models module."""
 
-from fetchguard.models import Finding, FindingCode, FindingStatus, CheckReport, ReportResult
+from fetchguard.models import (
+    CheckReport,
+    Finding,
+    FindingCode,
+    FindingStatus,
+    ReportResult,
+)
+
 
 def test_finding_creation():
     """Test Finding dataclass creation."""
@@ -15,6 +22,7 @@ def test_finding_creation():
     assert f.message == "Test message"
     assert f.check_name == "test-check"
     assert f.evidence == {}
+
 
 def test_finding_to_dict():
     """Test Finding to_dict method."""
@@ -32,6 +40,7 @@ def test_finding_to_dict():
     assert d["check_name"] == "ext-check"
     assert d["evidence"] == {"expected": "pdf", "got": "zip"}
 
+
 def test_finding_status_enum():
     """Test FindingStatus enum values."""
     assert FindingStatus.PASS.value == "pass"
@@ -39,11 +48,13 @@ def test_finding_status_enum():
     assert FindingStatus.FAIL.value == "fail"
     assert FindingStatus.UNKNOWN.value == "unknown"
 
+
 def test_finding_code_enum():
     """Test FindingCode enum values."""
     assert FindingCode.HASH_MATCH.value == "HASH_MATCH"
     assert FindingCode.EXTENSION_MISMATCH.value == "EXTENSION_MISMATCH"
     assert FindingCode.FORMAT_DETECTED.value == "FORMAT_DETECTED"
+
 
 def test_checkreport_creation():
     """Test CheckReport dataclass creation."""
@@ -65,6 +76,7 @@ def test_checkreport_creation():
     assert report.hash_digest == "abc123"
     assert report.result == ReportResult.INCOMPLETE  # default
 
+
 def test_checkreport_to_json():
     """Test CheckReport JSON serialization."""
     report = CheckReport(
@@ -83,10 +95,11 @@ def test_checkreport_to_json():
     assert "/test/file.zip" in json_str
     assert "zip" in json_str
 
+
 def test_checkreport_from_inspect():
     """Test CheckReport.from_inspect classmethod."""
     from fetchguard.models import Finding, FindingCode, FindingStatus
-    
+
     findings = [
         Finding(
             code=FindingCode.FORMAT_DETECTED,
@@ -95,7 +108,7 @@ def test_checkreport_from_inspect():
             check_name="format-detection",
         ),
     ]
-    
+
     report = CheckReport.from_inspect(
         file_path="/test/file.zip",
         filename_extension="zip",
@@ -105,7 +118,7 @@ def test_checkreport_from_inspect():
         findings=findings,
         hash_digest="abc123",
     )
-    
+
     assert report.operation == "inspect"
     assert report.file_path == "/test/file.zip"
     assert report.filename_extension == "zip"
@@ -114,6 +127,7 @@ def test_checkreport_from_inspect():
     assert report.hash_digest == "abc123"
     assert len(report.findings) == 1
     assert report.result == ReportResult.CHECKS_PASSED  # all pass
+
 
 def test_reportresult_enum():
     """Test ReportResult enum values."""

@@ -3,13 +3,13 @@
 Handles both human-readable and machine-readable (JSON) output formats.
 Ensures stable field names, types, and schema versioning.
 """
+
 from __future__ import annotations
 
 import json
 import sys
-from typing import Any
 
-from fetchguard.models import CheckReport, Finding, FindingStatus, ReportResult
+from fetchguard.models import CheckReport, FindingStatus, ReportResult
 
 
 def render_json(report: CheckReport) -> str:
@@ -73,7 +73,6 @@ def render_human(report: CheckReport) -> str:
 
     # Hash
     if report.hash_digest:
-        algo = report.hash_algorithm or "unknown"
         lines.append(f"SHA-256: {report.hash_digest}")
 
     # Findings

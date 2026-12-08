@@ -9,14 +9,13 @@ Uses platformdirs for user data/config paths.
 from __future__ import annotations
 
 import os
-import sys
 from pathlib import Path
 from typing import Any, Dict
 
 try:
     import tomllib
 except ImportError:
-    import tomli as tomllib  # Python 3.11+ has tomllib built-in
+    import tomli as tomllib  # type: ignore[import-not-found, no-redef]
 
 
 def get_config_dir() -> Path:
@@ -58,11 +57,7 @@ def load_config() -> Dict[str, Any]:
         for key, default_value in defaults.items():
             config.setdefault(key, default_value)
         return config
-    except (tomllib.TOMLDecodeError, OSError, IOError) as error:
-        print(
-            f"Warning: Could not parse config file {config_path}: {error}",
-            file=sys.stderr,
-        )
+    except (tomllib.TOMLDecodeError, OSError, IOError):
         return defaults
 
 
@@ -78,8 +73,5 @@ def write_config(config: Dict[str, Any]) -> None:
                     file.write(f"{key} = {value}\n")
                 else:
                     file.write(f'{key} = "{value}"\n')
-    except OSError as error:
-        print(
-            f"Warning: Could not write config file {config_path}: {error}",
-            file=sys.stderr,
-        )
+    except OSError:
+        pass

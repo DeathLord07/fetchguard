@@ -3,9 +3,9 @@
 Uses the `filetype` library for lightweight Python-based signature detection.
 Reports format detection separately from filename extension.
 """
+
 from __future__ import annotations
 
-import os
 from typing import Optional, Tuple
 
 # V1 recognition targets from the product plan
@@ -68,7 +68,7 @@ def detect_format(file_path: str) -> Tuple[Optional[str], Optional[str]]:
     """
     # Try using filetype library first
     try:
-        import filetype
+        import filetype  # type: ignore[import-not-found]
 
         kind = filetype.guess(file_path)
         if kind is not None:

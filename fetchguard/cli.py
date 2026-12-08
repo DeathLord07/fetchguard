@@ -6,24 +6,30 @@ and maps results to exit codes.
 Uses Python's built-in argparse module to avoid external dependency
 issues while providing a full-featured CLI.
 """
+
 from __future__ import annotations
 
-import sys
 import argparse
+import sys
 from pathlib import Path
 
-from fetchguard.downloader import fetch, DownloadError, DownloadSizeError, DownloadTimeoutError
+from fetchguard.checksums import verify_checksum
+from fetchguard.downloader import (
+    DownloadError,
+    DownloadSizeError,
+    DownloadTimeoutError,
+    fetch,
+)
 from fetchguard.filetypes import compare_extension_with_format, detect_format
 from fetchguard.hashing import compute_sha256, verify_digest
 from fetchguard.models import (
-    FindingCode,
     CheckReport,
     Finding,
+    FindingCode,
     FindingStatus,
     ReportResult,
 )
 from fetchguard.reporting import render
-
 
 # Exit codes
 EXIT_CODE_SUCCESS = 0
@@ -32,12 +38,14 @@ EXIT_CODE_OPERATION_ERROR = 2
 EXIT_CODE_USAGE_ERROR = 3
 
 
-def main():
+def main(argv: list[str] | None = None) -> None:
     """Entry point for the fetchguard CLI."""
     parser = argparse.ArgumentParser(
         prog="fetchguard",
-        description="A CLI tool for inspecting downloaded files, detecting format mismatches, "
-                    "and verifying checksums without claiming files are safe.",
+        description=(
+            "A CLI tool for inspecting downloaded files, detecting format mismatches, "
+            "and verifying checksums without claiming files are safe."
+        ),
     )
 
     parser.add_argument(
@@ -126,16 +134,16 @@ def main():
         "--quiet", action="store_true", help="Suppress nonessential human output"
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.version:
         from importlib import metadata
 
         try:
-            ver = metadata.version("fetchguard")
-            print(f"fetchguard version {ver}")
-        except Exception:
-            print("fetchguard version 0.1.0")
+            version = metadata.version("fetchguard")
+        except metadata.PackageNotFoundError:
+            version = "0.1.0"
+        print(f"fetchguard version {version}")
         sys.exit(0)
 
     if args.command is None:
@@ -162,8 +170,8 @@ def do_inspect(args):
     # Check file is readable
     try:
         file_size = file_path.stat().st_size
-    except OSError as e:
-        print(f"Error: Cannot read file: {e}", file=sys.stderr)
+    except OSError as error:
+        print(f"Error: Cannot read file: {error}", file=sys.stderr)
         sys.exit(EXIT_CODE_OPERATION_ERROR)
 
     # Get filename extension
@@ -175,8 +183,8 @@ def do_inspect(args):
     detected_format, detection_method = detect_format(str(file_path))
 
     # Compare extension with detected format
-    extension_matches, detected_format, detection_method = compare_extension_with_format(
-        str(file_path), filename_extension
+    extension_matches, detected_format, detection_method = (
+        compare_extension_with_format(str(file_path), filename_extension)
     )
 
     # Compute SHA-256
@@ -240,15 +248,6 @@ def do_inspect(args):
         )
 
     # Build report
-    result = ReportResult.CHECKS_PASSED
-    has_fail = any(f.status == FindingStatus.FAIL for f in findings)
-    has_warn = any(f.status == FindingStatus.WARN for f in findings)
-
-    if has_fail:
-        result = ReportResult.CHECKS_FAILED
-    elif has_warn and not has_fail:
-        result = ReportResult.INCOMPLETE
-
     report = CheckReport.from_inspect(
         file_path=str(file_path),
         filename_extension=filename_extension,
@@ -261,7 +260,7 @@ def do_inspect(args):
 
     # Render output
     if args.json or args.quiet:
-        print(render(report, format="json"))
+        render(report, format="json")
     else:
         print(render(report, format="human"))
 
@@ -313,7 +312,7 @@ def do_verify(args):
                 result=ReportResult.ERROR,
             )
             if args.json or args.quiet:
-                print(render(report, format="json"))
+                render(report, format="json")
             else:
                 print(render(report, format="human"))
             sys.exit(EXIT_CODE_USAGE_ERROR)
@@ -378,7 +377,7 @@ def do_verify(args):
                 result=ReportResult.ERROR,
             )
             if args.json or args.quiet:
-                print(render(report, format="json"))
+                render(report, format="json")
             else:
                 print(render(report, format="human"))
             sys.exit(EXIT_CODE_OPERATION_ERROR)
@@ -391,7 +390,7 @@ def do_verify(args):
             findings.append(parse_finding)
 
         if supplied_hash:
-            match = verify_checksum(str(file_path), supplied_hash)
+            match, computed = verify_checksum(str(file_path), supplied_hash)
             if match:
                 findings.append(
                     Finding(
@@ -402,7 +401,6 @@ def do_verify(args):
                     )
                 )
             else:
-                computed = compute_sha256(str(file_path))
                 findings.append(
                     Finding(
                         code=FindingCode.CHECKSUM_MISMATCH,
@@ -432,7 +430,9 @@ def do_verify(args):
             Finding(
                 code=FindingCode.INTEGRITY_NOT_VERIFIED,
                 status=FindingStatus.UNKNOWN,
-                message="No digest or checksum manifest supplied; integrity not verified",
+                message=(
+                    "No digest or checksum manifest supplied; integrity not verified"
+                ),
                 check_name="integrity-verification",
             )
         )
@@ -448,7 +448,7 @@ def do_verify(args):
 
     # Render output
     if args.json or args.quiet:
-        print(render(report, format="json"))
+        render(report, format="json")
     else:
         print(render(report, format="human"))
 
@@ -465,7 +465,9 @@ def do_verify(args):
 
 def do_fetch(args):
     """Handle the fetch command."""
-    from fetchguard.models import CheckReport, Finding, FindingCode, FindingStatus, ReportResult
+    from fetchguard.models import (
+        ReportResult,
+    )
 
     try:
         final_path, report = fetch(
@@ -484,7 +486,7 @@ def do_fetch(args):
 
         # Render output
         if args.json or args.quiet:
-            print(render(report, format="json"))
+            render(report, format="json")
         else:
             print(render(report, format="human"))
 
@@ -496,17 +498,17 @@ def do_fetch(args):
         else:
             sys.exit(EXIT_CODE_SUCCESS)
 
-    except DownloadError as e:
-        print(f"Download error: {e}", file=sys.stderr)
+    except DownloadTimeoutError as error:
+        print(f"Download timed out: {error}", file=sys.stderr)
         sys.exit(EXIT_CODE_OPERATION_ERROR)
-    except DownloadTimeoutError as e:
-        print(f"Download timed out: {e}", file=sys.stderr)
+    except DownloadSizeError as error:
+        print(f"Download too large: {error}", file=sys.stderr)
         sys.exit(EXIT_CODE_OPERATION_ERROR)
-    except DownloadSizeError as e:
-        print(f"Download too large: {e}", file=sys.stderr)
+    except DownloadError as error:
+        print(f"Download error: {error}", file=sys.stderr)
         sys.exit(EXIT_CODE_OPERATION_ERROR)
-    except Exception as e:
-        print(f"Unexpected error: {e}", file=sys.stderr)
+    except Exception as error:
+        print(f"Unexpected error: {error}", file=sys.stderr)
         sys.exit(EXIT_CODE_OPERATION_ERROR)
 
 
