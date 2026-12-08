@@ -32,3 +32,6 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "T", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"fetchguard/cli.py" = ["T201"]

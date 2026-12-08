@@ -7,7 +7,6 @@ Matches files to exactly one manifest entry.
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
 from typing import Optional, Tuple
 
 from fetchguard.models import Finding, FindingCode, FindingStatus

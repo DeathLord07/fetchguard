@@ -1,14 +1,16 @@
-"""HTTP downloader with streaming, timeouts, and safety controls.
-"""
+"""HTTP downloader with streaming, timeouts, and safety controls."""
+
 from __future__ import annotations
 
 import os
-import sys
 import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, Optional, Tuple
+
+if TYPE_CHECKING:
+    from fetchguard.models import CheckReport
 
 # Default configuration
 DEFAULT_CONNECT_TIMEOUT = 30.0

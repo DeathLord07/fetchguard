@@ -1,7 +1,6 @@
 """Streaming SHA-256 hashing for file verification."""
 
 import hashlib
-import os
 from typing import BinaryIO, Optional
 
 
