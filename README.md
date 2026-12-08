@@ -32,6 +32,18 @@ FetchGuard provides evidence—not a safety or authenticity guarantee.
 
 ## Installation
 
+To download the FetchGuard repository, use this git command:
+
+```bash
+git clone https://github.com/DeathLord07/fetchguard.git
+```
+
+This will clone the repository to your local machine. After cloning, you can navigate into the directory and work with the code:
+
+```bash
+cd fetchguard
+```
+
 From the repository root:
 
 ```bash
