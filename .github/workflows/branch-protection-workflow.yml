@@ -6,6 +6,8 @@ name: Branch Protection Documentation
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   document_protection:
     runs-on: ubuntu-latest
