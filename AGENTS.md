@@ -6,8 +6,8 @@
 
 - **Read the CONTEXT.md file** before starting any work to understand the project's current state and decisions.
 - **Review the plan.md file** for the project roadmap and milestones.
-- **Follow the production standards** outlined in the `.mds` file.
-- **Adhere to the security principles** outlined in the `.mds` file and `SECURITY.md`.
+- **Follow the production standards** outlined in the `STANDARD.md` file.
+- **Adhere to the security principles** outlined in the `STANDARD.md` file and `SECURITY.md`.
 - **Follow the repository structure** as specified in `docs/agent/REPOSITORY_STRUCTURE.md`.
 - **Follow the GitHub workflow** as described in `docs/agent/GITHUB_WORKFLOW.md`.
 - **Follow the Linear issues** as specified in the Linear Production Hub project.
@@ -16,7 +16,7 @@
 
 1. **Read CONTEXT.md** to understand the current project state
 2. **Review plan.md** for the roadmap and milestones
-3. **Check the .mds file** for production standards
+3. **Check the STANDARD.md file** for production standards
 4. **Review the Linear issues** for the current status
 5. **Review the GitHub Actions** workflows
 6. **Review the GitHub Issues** for open tasks
@@ -28,7 +28,7 @@
 ### Working
 
 1. **Follow the project's coding style and conventions**
-2. **Adhere to the security standards** outlined in the `.mds` file and `SECURITY.md`
+2. **Adhere to the security standards** outlined in the `STANDARD.md` file and `SECURITY.md`
 3. **Follow the repository structure** as specified in `docs/agent/REPOSITORY_STRUCTURE.md`
 4. **Update the Linear issues** as progress is made
 5. **Update the GitHub Issues** as work is completed
@@ -52,7 +52,7 @@
 
 - **Read the CONTEXT.md file** before starting any work
 - **Review the plan.md file** for the project roadmap
-- **Follow the .mds file** for production standards
+- **Follow the STANDARD.md file** for production standards
 - **Read the AGENTS.md file** for agent instructions
 - **Review the Linear issues** for the current status
 - **Read the GitHub Issues** for open tasks
@@ -88,7 +88,7 @@
 - **Linear Production Hub**: Linear project for FetchGuard
 - **CONTEXT.md**: Project context document
 - **plan.md**: Project roadmap
-- **.mds**: Production standards
+- **STANDARD.md**: Production standards
 - **CODE_OF_CONDUCT.md**: Community guidelines
 - **SECURITY.md**: Vulnerability reporting policy
 - **AGENTS.md**: Agent instructions
@@ -109,7 +109,7 @@
 
 1. Read `CONTEXT.md`
 2. Review `plan.md`
-3. Read `.mds`
+3. Read `STANDARD.md`
 4. Check `Linear issues`
 5. Review `GitHub Issues`
 6. Review `GitHub PRs`
@@ -127,7 +127,7 @@
 - **Linear Production Hub**: Linear project for FetchGuard
 - **CONTEXT.md**: Project context document
 - **plan.md**: Project roadmap
-- **.mds**: Production standards
+- **STANDARD.md**: Production standards
 - **CODE_OF_CONDUCT.md**: Community guidelines
 - **SECURITY.md**: Vulnerability reporting policy
 - **AGENTS.md**: Agent instructions
@@ -151,7 +151,7 @@
 - **Linear Production Hub**: Linear project for FetchGuard
 - **CONTEXT.md**: Project context document
 - **plan.md**: Project roadmap
-- **.mds**: Production standards
+- **STANDARD.md**: Production standards
 - **CODE_OF_CONDUCT.md**: Community guidelines
 - **SECURITY.md**: Vulnerability reporting policy
 - **AGENTS.md**: Agent instructions
@@ -175,7 +175,7 @@
 - **Linear Production Hub**: Linear project for FetchGuard
 - **CONTEXT.md**: Project context document
 - **plan.md**: Project roadmap
-- **.mds**: Production standards
+- **STANDARD.md**: Production standards
 - **CODE_OF_CONDUCT.md**: Community guidelines
 - **SECURITY.md**: Vulnerability reporting policy
 - **AGENTS.md**: Agent instructions
