@@ -2,6 +2,8 @@
 
 This file records available agent workflows and tool-use guidance. Availability of an integration depends on the current execution environment and authenticated connections; do not assume a tool is connected merely because it is listed here.
 
+For file locations, new directories, and the agent's responsibility to synchronize repository documentation without repeated prompting, follow the [repository structure and file placement policy](../reference/REPOSITORY_STRUCTURE.md).
+
 ## Markdown Editing: lilmd
 
 Use `lilmd` for targeted navigation and edits to Markdown documents when the executable is available.
@@ -28,16 +30,18 @@ Use lilmd especially for large files such as `AGENTS.md` and history documents. 
 ## Repository Workflow
 
 Before work:
-1. Read root `AGENTS.md`, `../getting-started/CONTEXT.md`, and `../standards/STANDARD.md`.
-2. Inspect the relevant source files and tests.
-3. Check the active branch and relevant GitHub issues or pull requests.
-4. Confirm that required integrations are actually available.
+1. Read root `AGENTS.md`, [project context](../getting-started/CONTEXT.md), and [production standards](../standards/STANDARD.md).
+2. For file creation or movement, read the [repository structure and placement policy](../reference/REPOSITORY_STRUCTURE.md).
+3. Inspect the relevant source files and tests.
+4. Check the active branch and relevant GitHub issues or pull requests.
+5. Confirm that required integrations are actually available.
 
 After work:
 1. Run relevant tests and checks.
 2. Review the diff.
-3. Update affected documentation and historical records when appropriate.
-4. Report what was changed and what was not validated.
+3. Proactively update the repository structure reference, agent index, and affected links when paths or documentation navigation change; do not wait for a separate user request.
+4. Update historical records only when appropriate and consistent with their append-only rules.
+5. Report what was changed and what was not validated.
 
 ## Integrations
 

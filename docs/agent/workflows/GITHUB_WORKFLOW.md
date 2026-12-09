@@ -1,5 +1,7 @@
 # FetchGuard GitHub Workflow Reference
 
+For file and directory placement—including when a new top-level directory is justified—follow the [repository structure and file placement policy](../reference/REPOSITORY_STRUCTURE.md). When a change alters agent-document paths or repository layout, agents are expected to synchronize the structure reference, [agent index](../INDEX.md), and affected links in the same task.
+
 ## Branch Safety
 - Do not commit or push directly to `main`.
 - Use a task-specific branch based on the intended base branch.

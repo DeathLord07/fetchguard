@@ -31,7 +31,7 @@ The repository also contains:
 - `pyproject.toml` for Python project configuration
 - Root-level `README.md` and `SECURITY.md` for user-facing project documentation
 
-See `../reference/REPOSITORY_STRUCTURE.md` for the maintained layout reference. Check it against the repository tree when the structure changes.
+See [the repository structure and file placement policy](../reference/REPOSITORY_STRUCTURE.md) for recommended paths, package growth guidance, test organization, and agent maintenance duties. Agents adding or moving files should consult that reference before choosing a path and update the structure reference and index as applicable.
 
 ## Implementation and Status
 This file intentionally does not assert current CI results, test counts, release status, issue states, or milestone completion. Those facts change over time and must be checked against live repository files, workflow runs, releases, and issue trackers.
@@ -40,10 +40,11 @@ The README describes the currently documented user-facing behavior. Treat claims
 
 ## Documentation Sources
 - Root `README.md`: user-facing behavior and usage
-- `../standards/STANDARD.md`: engineering, security, testing, and release standards
+- [Production standards](../standards/STANDARD.md): engineering, security, testing, and release standards
 - Root `AGENTS.md`: contributor and coding-agent workflow
-- `../workflows/SKILLS.md`: agent tools and integration guidance
-- `../INDEX.md`: agent documentation navigation
+- [Agent skills](../workflows/SKILLS.md): agent tools and integration guidance
+- [Agent documentation index](../INDEX.md): navigation and task-based reading order
+- [Repository structure](../reference/REPOSITORY_STRUCTURE.md): file placement and structure maintenance policy
 - `../history/`: historical records and validation evidence
 
 Update this file when stable product principles or repository facts change. Do not use it as a substitute for current issue or CI status.

@@ -3,6 +3,8 @@
 ## Purpose
 These standards apply to FetchGuard code, tests, documentation, and releases. They describe required engineering practices, not claims that every requirement is already implemented.
 
+For file and directory placement, package growth, test mirroring, and automatic documentation synchronization, follow the [repository structure and agent file placement policy](../reference/REPOSITORY_STRUCTURE.md).
+
 ## Code Quality
 - Add type annotations to public functions and important interfaces.
 - Keep functions focused and modules cohesive.
@@ -40,6 +42,8 @@ These standards apply to FetchGuard code, tests, documentation, and releases. Th
 - Test supported Python versions and operating systems before claiming compatibility.
 - Keep test output actionable; coverage percentage alone is not a quality measure.
 
+See the [repository structure reference](../reference/REPOSITORY_STRUCTURE.md) for the convention that tests mirror application areas under `tests/unit/` and `tests/integration/`.
+
 ## Compatibility and Dependencies
 - Declare supported Python versions explicitly in package metadata and documentation.
 - Keep dependencies minimal, reviewed, and intentionally updated.
@@ -52,10 +56,10 @@ Keep documentation accurate and scoped:
 - `README.md`: purpose, installation, examples, CLI usage, and limitations.
 - `SECURITY.md`: vulnerability reporting policy.
 - `CHANGELOG.md`: notable user-visible changes.
-- `AGENTS.md` and `SKILLS.md`: contributor and agent workflows.
-- `docs/agent/`: repository and production references.
+- `AGENTS.md` and `docs/agent/`: contributor and agent workflows, standards, and references.
 - Document JSON output and exit-code semantics when they are part of the public interface.
 - Do not record unverified test results, CI status, issue status, or milestone completion as fact.
+- When repository paths or agent-document navigation change, proactively update [the repository structure reference](../reference/REPOSITORY_STRUCTURE.md) and [agent index](../INDEX.md) as required.
 
 ## CI and Release
 For pull requests, configure and run the checks supported by the project, including formatting, linting, type checking, tests, and package build validation.
