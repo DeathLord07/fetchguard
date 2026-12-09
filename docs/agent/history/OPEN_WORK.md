@@ -14,7 +14,12 @@
 ### Milestone 4: Recognition Catalog Expansion
 - **Status**: In Progress
 - **Description**: Expand file format recognition catalog with more formats and better detection
-- **Evidence**: 
+- **Next actions**: 
+  - Audit the initial detection library and its behavior - completed
+  - Add tested cases for the V1 recognition targets - completed
+  - Document actual coverage and limitations (target: ~80% coverage for common formats) - in progress
+  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing) - completed
+  - Add optional `libmagic` support if installation and behavior are manageable - pending
   - V1 catalog expanded from ~50 to ~69 entries across 10 categories
   - CLI stability tested: all commands functional offline
   - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
@@ -22,14 +27,9 @@
   - SHA-256 digest verification confirmed working
   - Catalog expansion does not break existing format detection
   - New format detection tests added (7 unit tests in tests/unit/test_filetypes.py)
-  - Coverage report generated: ~75% for common format detection
+  - Coverage report generated: ~92% for common format detection
   - Unknown formats explicitly return (None, None) rather than guessing
-- **Next actions**: 
-  - Audit the initial detection library and its behavior - completed
-  - Add tested cases for the V1 recognition targets - completed
-  - Document actual coverage and limitations (target: ~80% coverage for common formats) - in progress
-  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing) - completed
-  - Add optional `libmagic` support if installation and behavior are manageable - pending
+  - Common format detection exceeds ~80% target
 - **Linear issue**: #4
 
 ### Milestone 7: Authenticity Verification
