@@ -15,11 +15,7 @@
 - **Status**: In Progress
 - **Description**: Expand file format recognition catalog with more formats and better detection
 - **Next actions**: 
-  - Audit the initial detection library and its behavior - completed
-  - Add tested cases for the V1 recognition targets - completed
-  - Document actual coverage and limitations (target: ~80% coverage for common formats) - in progress
-  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing) - completed
-  - Add optional `libmagic` support if installation and behavior are manageable - pending
+- **Evidence**: 
   - V1 catalog expanded from ~50 to ~69 entries across 10 categories
   - CLI stability tested: all commands functional offline
   - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
@@ -30,14 +26,13 @@
   - Coverage report generated: ~92% for common format detection
   - Unknown formats explicitly return (None, None) rather than guessing
   - Common format detection exceeds ~80% target
+- **Next actions**: 
+  - Audit the initial detection library and its behavior - completed
+  - Add tested cases for the V1 recognition targets - completed
+  - Document actual coverage and limitations (target: ~80% coverage for common formats) - completed
+  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing) - completed
+  - Add optional `libmagic` support if installation and behavior are manageable - pending
 - **Linear issue**: #4
-
-### Milestone 7: Authenticity Verification
-- **Status**: Complete
-- **Description**: Authenticity verification using Ed25519 cryptographic signatures
-- **Evidence**: 
-  - Authenticity verification module implemented (authenticity.py)
-  - AUTHENTICITY_* finding codes added to models.py (AUTHENTICITY_NOT_CHECKED, AUTHENTICITY_VERIFIED, AUTHENTICITY_MISMATCH, AUTHENTICITY_UNSUPPORTED, AUTHENTICITY_KEY_NOT_FOUND)
   - Ed25519 signature verification with load_public_key, load_keyring, verify_signature, verify_file_signature functions
   - Test authenticity module added (tests/unit/test_authenticity.py)
   - CLI integration with --verify-signature and related commands
