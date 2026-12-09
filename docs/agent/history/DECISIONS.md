@@ -48,7 +48,9 @@ CLI results, JSON output, and exit-code semantics should be documented and cover
 - `README.md` is the user-facing product guide.
 - `STANDARD.md` is the canonical production standard.
 - `AGENTS.md` contains contributor and agent workflow instructions.
-- `docs/agent/skills/SKILLS.md` is the skill index; focused files under docs/agent/skills document integration and workflow procedures. Runtime availability must be discovered rather than assumed.\n- `AGENTS.md` remains authoritative for automatic integration discovery, skill loading, and bounded continuous improvement.\n- Engineering process improvements must be evidence-driven and must not silently weaken security requirements or approval boundaries.
+- `docs/agent/skills/SKILLS.md` is the skill index; focused files under docs/agent/skills document integration and workflow procedures. Runtime availability must be discovered rather than assumed.
+- `AGENTS.md` remains authoritative for automatic integration discovery, skill loading, and bounded continuous improvement.
+- Engineering process improvements must be evidence-driven and must not silently weaken security requirements or approval boundaries.
 - `docs/agent/history/` contains project history and evidence records.
 
 ## Changing a Decision
