@@ -512,3 +512,16 @@
 - **GitHub issues**: #17–#24 created
 - **Validation**: Documentation content reviewed; no repository test, lint, type-check, build, or CI commands were run.
 - **Branch policy**: No changes made to `main` or `development`; no merge, pull request, tag, or release created.
+
+
+### Date: 2026-12-09
+- **Event**: Make agent instructions portable across local and hosted coding-agent harnesses
+- **Actions**:
+  - Clarified local IDE capability discovery separately from hosted connectors and MCP integrations.
+  - Added a GitHub CLI fallback for local environments where no GitHub connector is available.
+  - Consolidated branch, commit, push, pull-request, merge, issue-mutation, and promotion approval boundaries.
+  - Allowed safe ordinary Markdown editing when the preferred `lilmd` tool is unavailable, without permitting unauthorized tool or dependency installation.
+  - Repaired the decision-record line breaks and removed duplicate repository-structure entries.
+  - Confirmed the project-context skills link already points to the correct skills index.
+- **Files updated**: AGENTS.md, docs/agent/workflows/GITHUB_WORKFLOW.md, docs/agent/skills/INTEGRATION_DISCOVERY.md, docs/agent/skills/DOCUMENTATION.md, docs/agent/history/DECISIONS.md, docs/agent/reference/REPOSITORY_STRUCTURE.md
+- **Validation**: Re-fetched the updated branch files and manually reviewed the changed instructions and link targets. Automated Markdown lint, link validation, application tests, and CI were not run.
