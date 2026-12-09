@@ -222,12 +222,10 @@ The actual YAML files and live GitHub configuration are authoritative for trigge
 
 Agent documentation is organized under `docs/agent/`:
 - `INDEX.md`: navigation and task-based reading order
-- `skills/`: automatic integration discovery and modular skill instructions
-- `improvement/`: continuous engineering improvement records
-- `getting-started/`: project context
+- `getting-started/`: stable project context and onboarding
 - `standards/`: engineering and production standards
 - `workflows/`: repeatable repository workflows
-- `skills/`: skill index and integration-specific or workflow-specific agent instructions
+- `skills/`: skill index, automatic integration discovery, and modular integration/workflow instructions
 - `improvement/`: continuous engineering improvement records
 - `reference/`: repository structure and implementation inventory
 - `history/`: chronology, decisions, open work, production log, and validation evidence
