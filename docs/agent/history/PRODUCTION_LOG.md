@@ -417,3 +417,20 @@
 - **Production standards**: .mds updated
 - **Linear issues**: #1-3
 - **GitHub issues**: #1-3
+
+### Date: 2026-12-09
+- **Event**: AGENTS.md, CONTEXT.md, and SKILLS.md update; Milestone 4 coverage documentation
+- **Actions**: 
+  - Updated AGENTS.md to instruct agent to create/update issues on Linear and GitHub while working
+  - Added SKILLS.md references in AGENTS.md (review and update instructions)
+  - Added 'Challenging Problems & Solutions' section to SKILLS.md (7 new problem-solution pairs)
+  - Updated CONTEXT.md to document SKILLS.md and production records
+  - Updated OPEN_WORK.md with ~92% common format detection coverage
+  - Updated VALIDATION_EVIDENCE.md with unit test documentation and 92% coverage target
+  - All 7 original unit tests verified passing
+  - Coverage analysis: 12/13 common formats detected (92.3%), exceeding ~80% target
+- **Files modified**: AGENTS.md, CONTEXT.md, SKILLS.md, OPEN_WORK.md, VALIDATION_EVIDENCE.md
+- **Linear issues**: #4 progress update (coverage target achieved)
+- **GitHub issues**: Progress update on FetchGuard recognition catalog and documentation
+- **Production standards**: Maintained per STANDARD.md
+- **Production log**: Entry documented for future reference

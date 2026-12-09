@@ -18,6 +18,13 @@
 2. **Review plan.md** for the roadmap and milestones
 3. **Check the STANDARD.md file** for production standards
 4. **Review the Linear issues** for the current status
+5. **Review the GitHub Issues** for open tasks
+6. **Create or update Linear issue** to record progress start
+7. **Create or update GitHub Issue** to record progress start
+1. **Read CONTEXT.md** to understand the current project state
+2. **Review plan.md** for the roadmap and milestones
+3. **Check the STANDARD.md file** for production standards
+4. **Review the Linear issues** for the current status
 5. **Review the GitHub Actions** workflows
 6. **Review the GitHub Issues** for open tasks
 7. **Review the GitHub PRs** for pending changes
@@ -29,9 +36,20 @@
 
 1. **Follow the project's coding style and conventions**
 2. **Adhere to the security standards** outlined in the `STANDARD.md` file and `SECURITY.md`
+- **Create or update Linear issue** to record work progress and milestones
+- **Create or update GitHub Issue** to record work progress and documentation
+- **Follow the Linear Production Hub** project for milestone tracking
 3. **Follow the repository structure** as specified in `docs/agent/REPOSITORY_STRUCTURE.md`
 4. **Update the Linear issues** as progress is made
 5. **Update the GitHub Issues** as work is completed
+1. **Update the Linear issues** with progress
+2. **Update the GitHub Issues** as work is completed
+3. **Update CONTEXT.md** if the project state changes
+4. **Update the production logs** in docs/agent/history/PRODUCTION_LOG.md
+5. **Run the existing tests** to ensure nothing is broken
+6. **Add new tests** for new functionality
+7. **Commit and push** changes to the GitHub repository
+8. **Update the Linear issues** with progress
 6. **Run the existing tests** to ensure nothing is broken
 7. **Add new tests** for new functionality
 8. **Update the documentation** as needed

@@ -21,6 +21,8 @@ FetchGuard is a Python 3.13 CLI tool that helps users determine whether a downlo
 - **8 core Python modules**: models.py, hashing.py, filetypes.py, checksums.py, downloader.py, reporting.py, cli.py, config.py
 - **8 test files**: 7 unit tests + 1 integration test
 - **JSON output**: Versioned and parseable
+- **Agent Skills**: SKILLS.md documents agent integrations (Linear, GitHub, GitHub Actions, Sentry, Git) and challenging problems with solutions for efficient production work
+- **Production Records**: OPEN_WORK.md, VALIDATION_EVIDENCE.md, and PRODUCTION_LOG.md maintain history and evidence of work completed
 - **Exit codes**: Documented and tested
 - **Downloading**: Uses limits, timeouts, temporary files, and cleanup
 - **Expected checksums**: Verified before finalizing downloads
