@@ -96,7 +96,7 @@
 - **Status**: In Progress
 - **Description**: Add TOML policy loading, policy schema, defaults, and validation
 - **Evidence**: 
-  - Development branch ready with milestones 4-5 complete
+  - Development branch ready with milestones 4-6 complete
   - V1_RECOGNITION_CATALOG expanded to 69 entries
   - Archive inspection implementation complete
   - CLI stability tested
