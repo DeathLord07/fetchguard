@@ -63,12 +63,25 @@ Agent has access to various integrations through Composio:
 - **Read the CONTEXT.md file** before starting any work
 - **Review the plan.md file** for the project roadmap
 - **Follow the STANDARD.md file** for production standards
+- **Read the CONTEXT.md file** before starting any work to understand the project's current state and decisions.
+- **Review the plan.md file** for the project roadmap and milestones
+- **Follow the STANDARD.md file** for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the SKILLS.md file** for agent integrations and problem-solving solutions
+- **Review the Linear issues** for the current status
 - **Read the AGENTS.md file** for agent instructions
 - **Review the Linear issues** for the current status
 - **Read the GitHub Issues** for open tasks
 - **Read the GitHub PRs** for pending changes
 - **Read the GitHub Actions workflows** for CI/CD
 - **Read the CodeQL configuration** for code scanning
+- **Update CONTEXT.md** if the project state changes
+- **Update the Linear issues** with progress
+- **Update the GitHub Issues** as work is completed
+- **Update the GitHub PRs** as work is completed
+- **Update the GitHub Actions workflows** if workflows are changed
+- **Update the CodeQL configuration** if code scanning changes
+- **Update the SKILLS.md** file if agent skills or integrations change
 - **Read the Linear Production Hub project** for milestone tracking
 
 ### Documentation
