@@ -27,7 +27,23 @@ fetchguard/
 │   └── agent/
 │       ├── getting-started/
 │       │   └── CONTEXT.md
-│       ├── improvement/\n│       │   ├── AGENT_RETROSPECTIVES.md\n│       │   ├── IMPROVEMENT_BACKLOG.md\n│       │   ├── IMPROVEMENT_HISTORY.md\n│       │   ├── IMPROVEMENT_SYSTEM.md\n│       │   └── QUALITY_GATES.md\n│       ├── skills/\n│       │   ├── CONTINUOUS_IMPROVEMENT.md\n│       │   ├── DOCUMENTATION.md\n│       │   ├── GITHUB.md\n│       │   ├── INTEGRATION_DISCOVERY.md\n│       │   ├── LINEAR.md\n│       │   ├── RESEARCH_TESTING.md\n│       │   ├── SENTRY.md\n│       │   ├── STACK_EXCHANGE.md\n│       │   └── SKILLS.md\n│       ├── history/
+│       ├── improvement/
+│       │   ├── AGENT_RETROSPECTIVES.md
+│       │   ├── IMPROVEMENT_BACKLOG.md
+│       │   ├── IMPROVEMENT_HISTORY.md
+│       │   ├── IMPROVEMENT_SYSTEM.md
+│       │   └── QUALITY_GATES.md
+│       ├── skills/
+│       │   ├── CONTINUOUS_IMPROVEMENT.md
+│       │   ├── DOCUMENTATION.md
+│       │   ├── GITHUB.md
+│       │   ├── INTEGRATION_DISCOVERY.md
+│       │   ├── LINEAR.md
+│       │   ├── RESEARCH_TESTING.md
+│       │   ├── SENTRY.md
+│       │   ├── STACK_EXCHANGE.md
+│       │   └── SKILLS.md
+│       ├── history/
 │       │   ├── CHRONOLOGY.md
 │       │   ├── DECISIONS.md
 │       │   ├── OPEN_WORK.md
@@ -39,8 +55,7 @@ fetchguard/
 │       ├── standards/
 │       │   └── STANDARD.md
 │       ├── workflows/
-│       │   ├── GITHUB_WORKFLOW.md
-│       │   └── SKILLS.md
+│       │   └── GITHUB_WORKFLOW.md
 │       └── INDEX.md
 ├── fetchguard/
 │   ├── __init__.py
@@ -137,7 +152,9 @@ Use the existing `docs/agent/` categories:
 
 - `getting-started/`: stable project context and onboarding.
 - `standards/`: engineering, security, testing, and quality requirements.
-- `workflows/`: repeatable repository procedures.\n- `skills/`: skill index and integration-specific or workflow-specific agent instructions.\n- `improvement/`: improvement process, backlog, quality gates, retrospectives, and adopted-improvement history.
+- `workflows/`: repeatable repository procedures.
+- `skills/`: skill index and integration-specific or workflow-specific agent instructions.
+- `improvement/`: improvement process, backlog, quality gates, retrospectives, and adopted-improvement history.
 - `reference/`: repository structure, inventories, and technical reference material.
 - `history/`: chronology, decisions, open work, and validation records.
 
@@ -204,10 +221,14 @@ The actual YAML files and live GitHub configuration are authoritative for trigge
 ## Agent Documentation
 
 Agent documentation is organized under `docs/agent/`:
-- `INDEX.md`: navigation and task-based reading order\n- `skills/`: automatic integration discovery and modular skill instructions\n- `improvement/`: continuous engineering improvement records
+- `INDEX.md`: navigation and task-based reading order
+- `skills/`: automatic integration discovery and modular skill instructions
+- `improvement/`: continuous engineering improvement records
 - `getting-started/`: project context
 - `standards/`: engineering and production standards
-- `workflows/`: agent skills and GitHub workflow
+- `workflows/`: repeatable repository workflows
+- `skills/`: skill index and integration-specific or workflow-specific agent instructions
+- `improvement/`: continuous engineering improvement records
 - `reference/`: repository structure and implementation inventory
 - `history/`: chronology, decisions, open work, production log, and validation evidence
 
