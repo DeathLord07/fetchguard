@@ -1,8 +1,17 @@
-# AGENTS.md
-
-## Instructions for Cline Cloud Agents
 
 ### General Guidelines
+
+1. Read CONTEXT.md to understand the current project state
+2. Update context after completing a task
+3. Read production logs before starting
+4. Update production logs with timestamps after a task/change is done
+5. Read SKILLS.md before starting work
+6. During work if encounter a issue/problem like Issue creation problem on github, read SKILLS.md for solution
+7. If solution is not present then solve issue then note it in SKILLS.md so, in future it can be used for solution
+8. Example of issue on which it should be update - a. Integration issue because agent trying the different integration of same name like github action and github. b. having issue in creating a whole big document or in updating then create it in chunks
+9. always push commits to Github repo after some work is done. Push should be done at last after every other files are updated
+
+
 
 - **Read the CONTEXT.md file** before starting any work to understand the project's current state and decisions.
 - **Review the plan.md file** for the project roadmap and milestones.
@@ -14,7 +23,6 @@
 
 ### Before Starting Work
 
-1. **Read CONTEXT.md** to understand the current project state
 1. **Read CONTEXT.md** to understand the current project state
 2. **Review plan.md** for the roadmap and milestones
 3. **Check the STANDARD.md file** for production standards
