@@ -24,13 +24,13 @@ Check lilmd using lilmd --help or npx lilmd --help. Inspect the current document
 Check local command availability and installed help. Use repository tools to verify paths and live tracker state.
 
 ## Permissions and Safety
-Do not install packages or change dependencies without authorization. If lilmd is unavailable, ask before using an alternate editor unless the user has already authorized it. Preserve append-only history and factual uncertainty.
+Do not install packages or change dependencies without authorization. If lilmd is unavailable, use the agent's ordinary file-editing capability or an available local editor for the requested documentation change. Keep edits focused, preserve unrelated content, inspect the complete diff, and validate the result. Do not install tools or change dependencies without authorization. Preserve append-only history and factual uncertainty.
 
 ## Evidence and Verification
 Run configured Markdown lint/link checks when available. Manual review is not an automated check.
 
 ## Failure Handling
-If the preferred editor is unavailable, report it and request authorization for an alternative. Never claim a tool was used when it was not.
+If the preferred editor is unavailable, use the safe fallback described above; report any limitation that prevents a reliable edit. Never claim a tool was used when it was not.
 
 ## Reporting
 List changed documents, reviewed-but-unchanged documents, and checks not run.
