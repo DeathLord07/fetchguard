@@ -152,12 +152,28 @@ Review URL credentials and sensitive query parameters before using FetchGuard wi
 
 ## Repository Layout
 
+The repository uses a root-level Python package. The layout below highlights the application, tests, project automation, and agent documentation.
+
 ```text
 fetchguard/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── dependabot/
+│   ├── project/
+│   └── workflows/
+├── docs/
+│   └── agent/
+│       ├── getting-started/
+│       ├── history/
+│       ├── reference/
+│       ├── standards/
+│       └── workflows/
 ├── fetchguard/
+│   ├── __init__.py
 │   ├── __main__.py
-│   ├── cli.py
+│   ├── authenticity.py
 │   ├── checksums.py
+│   ├── cli.py
 │   ├── config.py
 │   ├── downloader.py
 │   ├── filetypes.py
@@ -165,14 +181,19 @@ fetchguard/
 │   ├── models.py
 │   └── reporting.py
 ├── tests/
-│   ├── unit/
-│   └── integration/
-├── pyproject.toml
+│   ├── integration/
+│   └── unit/
+├── AGENTS.md
 ├── CHANGELOG.md
-├── SECURITY.md
+├── CODE_OF_CONDUCT.md
 ├── LICENSE
-└── README.md
+├── README.md
+├── SECURITY.md
+├── pyproject.toml
+└── test_stability.py
 ```
+
+Agent-facing repository guidance is maintained under `docs/agent/`; start with its [documentation index](docs/agent/INDEX.md). The detailed [repository structure reference](docs/agent/reference/REPOSITORY_STRUCTURE.md) records the documentation layout and repository organization.
 
 ## Development
 
