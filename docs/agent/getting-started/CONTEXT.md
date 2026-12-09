@@ -19,7 +19,7 @@ The README documents these commands:
 - `fetchguard fetch URL --output FILE`
 - `fetchguard --version`
 
-Refer to `README.md` and the CLI help for current command options and output semantics.
+Refer to the root `README.md` and the CLI help for current command options and output semantics.
 
 ## Repository Layout
 The Python package is located at `fetchguard/` at the repository root. It is not located at `src/fetchguard/`.
@@ -29,9 +29,9 @@ The repository also contains:
 - `.github/` for GitHub templates and automation
 - `docs/agent/` for agent and production documentation
 - `pyproject.toml` for Python project configuration
-- `README.md`, `STANDARD.md`, and `SECURITY.md` for project documentation
+- Root-level `README.md` and `SECURITY.md` for user-facing project documentation
 
-See `docs/agent/REPOSITORY_STRUCTURE.md` for the maintained layout reference. That document should be checked against the repository tree when the structure changes.
+See `../reference/REPOSITORY_STRUCTURE.md` for the maintained layout reference. Check it against the repository tree when the structure changes.
 
 ## Implementation and Status
 This file intentionally does not assert current CI results, test counts, release status, issue states, or milestone completion. Those facts change over time and must be checked against live repository files, workflow runs, releases, and issue trackers.
@@ -39,10 +39,11 @@ This file intentionally does not assert current CI results, test counts, release
 The README describes the currently documented user-facing behavior. Treat claims about internal implementation details as requiring source inspection before relying on them.
 
 ## Documentation Sources
-- `README.md`: user-facing behavior and usage
-- `STANDARD.md`: engineering, security, testing, and release standards
-- `AGENTS.md`: contributor and coding-agent workflow
-- `SKILLS.md`: agent tools and integration guidance
-- `docs/agent/history/`: historical records and validation evidence
+- Root `README.md`: user-facing behavior and usage
+- `../standards/STANDARD.md`: engineering, security, testing, and release standards
+- Root `AGENTS.md`: contributor and coding-agent workflow
+- `../workflows/SKILLS.md`: agent tools and integration guidance
+- `../INDEX.md`: agent documentation navigation
+- `../history/`: historical records and validation evidence
 
 Update this file when stable product principles or repository facts change. Do not use it as a substitute for current issue or CI status.

@@ -23,12 +23,12 @@ lilmd insert file.md --after "Section" < addition.md
 
 Check the installed version's help before relying on command options. Use dry-run functionality where supported and inspect the result after every structural edit. Prefer targeted section operations over rewriting large documents.
 
-Use lilmd especially for large files such as `AGENTS.md`, `SKILLS.md`, and history documents. It is an editing aid, not a substitute for reviewing the complete resulting document.
+Use lilmd especially for large files such as `AGENTS.md` and history documents. It is an editing aid, not a substitute for reviewing the complete resulting document.
 
 ## Repository Workflow
 
 Before work:
-1. Read `AGENTS.md`, `CONTEXT.md`, and `STANDARD.md`.
+1. Read root `AGENTS.md`, `../getting-started/CONTEXT.md`, and `../standards/STANDARD.md`.
 2. Inspect the relevant source files and tests.
 3. Check the active branch and relevant GitHub issues or pull requests.
 4. Confirm that required integrations are actually available.
