@@ -1,147 +1,44 @@
 # FetchGuard Repository Structure
 
-## Repository Root
-The repository root is the root directory of the FetchGuard project, containing all documentation, source code, and configuration files.
+## Verified Top-Level Layout
 
-## Verified Repository Structure
-The repository follows a Python src layout as specified in the plan:
+The Python package is at the repository root in `fetchguard/`. This project does not use a `src/fetchguard/` package path.
 
-```
+```text
 fetchguard/
-├── .github/                    # GitHub automation
-│   ├── workflows/ci.yml       # CI: lint, test, build, coverage
-│   ├── workflows/release.yml  # Release: build, validate, publish
-│   ├── dependabot/            # Dependency update alerts
-│   ├── CODE_OF_CONDUCT.md     # Community guidelines
-│   ├── SECURITY.md            # Vulnerability reporting policy
-│   ├── CODE_OF_CONDUCT.md   # Community guidelines
-│   ├── ISSUE_TEMPLATE/        # Issue templates
-│   │   ├── bug_report.md
-│   │   ├── feature_request.md
-│   │   ├── milestone_issue.md
-│   │   └── binary_ext_report.md
-│   └── project/               # Project synchronization
-│       └── roadmap.yml        # Roadmap project sync configuration
-├── .mds                       # Production standards and conventions
-├── LICENSE                    # MIT License
-├── pyproject.toml             # Root package configuration
-├── README.md                  # comprehensive documentation
-├── src/                      # Source code directory
-│   └── fetchguard/           # Python application package (8 files)
-│       ├── __init__.py
-│       ├── models.py          # Typed finding/report models
-│       ├── hashing.py         # Streaming SHA-256 computation
-│       ├── filetypes.py     # Magic signature format detection
-│       ├── checksums.py      # SHA-256SUMS manifest parsing
-│       ├── downloader.py    # HTTP streaming download (urllib)
-│       ├── reporting.py      # Human-readable & JSON output
-│       ├── cli.py            # argparse CLI (inspect/verify/fetch)
-│       └── config.py          # TOML user configuration
-├── tests/                    # Test suite (8 files)
-│   ├── unit/                 # Unit tests (7 files)
-│   │   ├── test_hashing.py
-│   │   ├── test_filetypes.py
-│   │   ├── test_checksums.py
-│   │   ├── test_models.py
-│   │   ├── test_cli.py
-│   │   └── ...\n   └── ...\n   └── ...\n
-│   └── integration/          # Integration tests (1 file)
-│       └── test_cli.py
-│   └── __pycache__/         # Python bytecode cache
-├── .github/                  # GitHub automation
-│   ├── workflows/            # GitHub Actions workflows
-│   │   ├── ci.yml           # CI: lint, test, build, coverage
-│   │   └── release.yml      # Release: build, validate, publish
-│   ├── dependabot/           # Dependency update alerts
-│   │   └── scheme.yml         # Dependabot scheme
-│   ├── project/              # Project synchronization
-│   │   └── roadmap.yml        # Roadmap project sync configuration
-│   ├── ISSUE_TEMPLATE/       # Issue templates
-│   │   ├── bug_report.md
-│   │   ├── feature_request.md
-│   │   ├── milestone_issue.md
-│   │   └── binary_ext_report.md
-│   └── CODE_OF_CONDUCT.md    # Community guidelines
-│   └── SECURITY.md           # Vulnerability reporting policy
-├── .mds                      # Production standards and conventions
-├── LICENSE                   # MIT License
-├── pyproject.toml            # Root package configuration
-├── README.md                 # comprehensive documentation
-└── tests/                    # Test suite (8 files)
-    ├── unit/                 # Unit tests (7 files)
-    │   ├── test_hashing.py
-    │   ├── test_filetypes.py
-    │   ├── test_checksums.py
-    │   ├── test_models.py
-    │   ├── test_cli.py
-    │   └── ...\n   └── ...\n   └── ...\n
-    └── integration/          # Integration tests (1 file)
-        └── test_cli.py
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/
+├── docs/
+│   └── agent/
+│       └── history/
+├── fetchguard/
+├── tests/
+├── AGENTS.md
+├── CHANGELOG.md
+├── CONTEXT.md
+├── README.md
+├── SECURITY.md
+├── SKILLS.md
+├── STANDARD.md
+└── pyproject.toml
 ```
 
-## Repository Structure Rules
+This is a concise orientation, not a complete file listing. Confirm exact filenames from the current branch tree before relying on them.
 
-### Original Plan
-- **src/fetchguard/**: Python application package
-- **tests/**: Tests
-- **pyproject.toml**: Root package configuration
-- **docs/**: Documentation
-- **.github/**: GitHub automation
+## Package
+The package directory is `fetchguard/`. The README documents modules for CLI handling, hashing, format recognition, checksum verification, downloading, configuration, models, and reporting. Confirm current module names and behavior from the source tree before editing.
 
-### Do Not Put
-- The whole project inside `fetchguard/fetchguard/` or another nested project directory
-- Python files outside the `src/fetchguard/` directory (except root-level `__main__.py`)
+## Tests
+Automated tests are stored under `tests/`. Confirm the current unit/integration subdirectory layout from the repository tree; do not rely on historical test counts.
 
-### Repository Structure Verification
-- Verify the repository structure matches the original plan
-- Ensure all Python files are in `src/fetchguard/` or the root `fetchguard/` directory
-- Ensure all documentation files are in the correct locations
-- Ensure GitHub Actions workflows are in `.github/workflows/`
+## GitHub Metadata
+GitHub issue templates and workflow definitions are stored under `.github/`. The actual workflow files are authoritative for triggers, jobs, permissions, and validation commands.
 
-### Migration Plan (if necessary)
-- If a repository-wide migration is necessary, prepare a move plan
-- Ask for approval before moving or deleting files
-- Preserve Git history during migration
-- Update all references after migration
-
-### Current Status
-- ✅ Repository structure matches the original plan
-- ✅ Python files in `src/fetchguard/` directory
-- ✅ Documentation in correct locations
-- ✅ GitHub Actions workflows in `.github/workflows/`
-
-### Migration Status
-- ✅ No migration necessary - structure matches original plan
-- ✅ All Python files in `src/fetchguard/` directory
-- ✅ All documentation in correct locations
-- ✅ GitHub Actions workflows in `.github/workflows/`
-
-### Migration Checklist
-- [ ] Verify repository structure matches original plan
-- [ ] Verify all Python files are in `src/fetchguard/` directory
-- [ ] Verify all documentation is in correct locations
-- [ ] Verify GitHub Actions workflows are in `.github/workflows/`
-- [ ] No files outside expected locations
-- [ ] Update any references after migration if necessary
-
-### Repository Structure Checklist
-- [x] Python files in `src/fetchguard/` directory
-- [x] Documentation in correct locations
-- [x] GitHub Actions workflows in `.github/workflows/`
-- [ ] No files outside expected locations
-- [ ] Update any references after migration if necessary
-
-### Migration Checklist
-- [ ] Verify repository structure matches original plan
-- [ ] Verify all Python files are in `src/fetchguard/` directory
-- [ ] Verify all documentation is in correct locations
-- [ ] Verify GitHub Actions workflows are in `.github/workflows/`
-- [ ] No files outside expected locations
-- [ ] Update any references after migration if necessary
-
-### Migration Status
-- [x] Repository structure matches original plan
-- [x] All Python files in `src/fetchguard/` directory
-- [x] All documentation in correct locations
-- [x] GitHub Actions workflows in `.github/workflows/`
-- [x] No files outside expected locations
+## Structure Rules
+- Keep application code in the existing root-level `fetchguard/` package unless a deliberate migration is approved.
+- Keep automated tests under `tests/`.
+- Keep agent documentation under `docs/agent/`.
+- Keep GitHub templates and Actions definitions under `.github/`.
+- Do not add generated caches, build artifacts, secrets, or local environment files to version control.
+- Update this document when the repository tree changes, and verify it against the actual tree before marking a migration complete.
