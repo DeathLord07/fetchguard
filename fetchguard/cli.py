@@ -232,7 +232,7 @@ def do_inspect(args):
 
     # Extension match finding
     if detected_format is not None:
-        if extension_matches:
+        if extension_matches is True:
             findings.append(
                 Finding(
                     code=FindingCode.EXTENSION_MATCH,
@@ -241,7 +241,7 @@ def do_inspect(args):
                     check_name="extension-check",
                 )
             )
-        else:
+        elif extension_matches is False:
             findings.append(
                 Finding(
                     code=FindingCode.EXTENSION_MISMATCH,
@@ -253,18 +253,27 @@ def do_inspect(args):
                     check_name="extension-check",
                 )
             )
+        else:
+            # extension_matches is None shouldn't happen when format is known,
+            # but handle it defensively
+            findings.append(
+                Finding(
+                    code=FindingCode.EXTENSION_UNVERIFIED,
+                    status=FindingStatus.UNKNOWN,
+                    message="Extension could not be verified against detected format",
+                    check_name="extension-check",
+                )
+            )
     else:
         # No format detected; report that extension can't be validated
         findings.append(
             Finding(
                 code=FindingCode.EXTENSION_UNVERIFIED,
                 status=FindingStatus.UNKNOWN,
-                message="Format not detected; extension cannot be verified",
+                message="Format could not be determined; extension unverified",
                 check_name="extension-check",
             )
         )
-
-    # Build report
     report = CheckReport.from_inspect(
         file_path=str(file_path),
         filename_extension=filename_extension,

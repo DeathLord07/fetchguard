@@ -218,7 +218,7 @@ def _detect_from_catalog(header: bytes) -> Optional[str]:
 
 def compare_extension_with_format(
     file_path: str, filename_extension: str
-) -> Tuple[bool, Optional[str], Optional[str]]:
+) -> Tuple[Optional[bool], Optional[str], Optional[str]]:
     """Compare a filename extension with the detected format.
 
     Args:
@@ -227,7 +227,9 @@ def compare_extension_with_format(
 
     Returns:
         A tuple of (extension_matches, detected_format, detection_method).
-        extension_matches is True if the extension matches the detected format.
+        extension_matches is True if the extension matches the detected format,
+        False if the extension does not match, or None if the format could not
+        be determined (unknown rather than a pass).
     """
     # Normalize the extension: strip leading dot, lowercase
     normalized_ext = filename_extension.lstrip(".").lower()
@@ -236,8 +238,9 @@ def compare_extension_with_format(
     detected_format, detection_method = detect_format(file_path)
 
     if detected_format is None:
-        # Could not detect format
-        return True, None, None  # Cannot determine, assume no mismatch
+        # Could not detect format - return None to indicate unknown
+        # rather than converting an unknown into a pass
+        return None, None, None
 
     # Normalize detected format name
     detected_normalized = detected_format.lower()
