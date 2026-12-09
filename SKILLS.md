@@ -34,7 +34,13 @@ This skill provides the agent with the lilmd tool for efficient management of la
 ### 9. lilmd - Markdown as a Database for Agents
 
 - **lilmd** allows the agent to efficiently read, write, and navigate large markdown files
-- **Installation**: `npm i -g lilmd` or `lilmd file.md` without installation
+- **Installation**
+
+- **Global installation**: `npm i -g lilmd`
+- **Without global installation**: Use `npx lilmd <file> <command> <selector>` -- the documented non-global invocation. Do not install packages or modify dependencies without authorization.
+- **Verification**: Run `npx lilmd --help` to confirm lilmd is available.
+
+If lilmd is not available via `npx`, the fallback is to ensure Node.js/npm is accessible. Do not install packages without authorization.
 - **Features**:
   - Fast navigation using hierarchical selectors
   - Complex section selectors (e.g., `Section > Subsection`)
@@ -52,22 +58,6 @@ This skill provides the agent with the lilmd tool for efficient management of la
 - When SKILLS.md or AGENTS.md grows beyond 200 lines
 - When you need to make targeted updates without rewriting the entire file
 - When maintaining a knowledge base that accumulates over time
-- When you want to efficiently read specific sections without loading the entire file
-
-### 9. When to Use lilmd
-
-- When SKILLS.md or AGENTS.md grows beyond 200 lines
-- When you need to make targeted updates without rewriting the entire file
-- When you want to maintain a knowledge base that accumulates over time
-- When you want to efficiently read specific sections without loading the entire file
-EOF\n"
-
-#### Installation
-```bash
-npm i -g lilmd
-# or use without installing:
-# lilmd file.md
-# or: lilmd file.md
 ```
 
 #### Key Commands
@@ -94,7 +84,7 @@ Shows file overview and table of contents with heading levels.
 
 ### When to Use lilmd
 
-- **Large file management**: When SKILLS.md or other documentation files grow beyond 1000 lines
+- **Large file management**: When Markdown files grow beyond 200 lines
 - **Targeted updates**: When you need to modify specific sections without rewriting the entire file
 - **Knowledge base management**: When the agent needs to maintain a knowledge base that grows over time
 - **Quick reading**: When you need to quickly check specific sections without loading the entire file
