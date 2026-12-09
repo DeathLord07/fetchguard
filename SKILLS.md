@@ -26,6 +26,68 @@
 ### Git (Active)
 - Status, add, commit, push, branch, checkout, log, diff
 
+
+## 5. Read the AGENTS.md file for agent instructions
+
+### 6. Review the Linear issues for the current status
+
+### 7. Read the GitHub Issues for open tasks
+
+### 8. Review the GitHub Actions workflows for CI/CD
+
+### 9. Read the CodeQL configuration for code scanning
+
+### 10. Review the Linear Production Hub project for milestone tracking
+
+### Documentation
+
+- **Read the CONTEXT.md file** before starting any work to understand the project's current state and decisions.
+- **Review the plan.md** for the project roadmap and milestones
+- **Follow the STANDARD.md file** for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the Linear issues** for the current status
+- **Read the GitHub Issues** for open tasks
+- **Read the GitHub PRs** for pending changes
+- **Read the GitHub Actions workflows** for CI/CD
+- **Read the CodeQL configuration** for code scanning
+- **Read the Linear Production Hub project** for milestone tracking
+
+### 10. Read the Linear Production Hub project for milestone tracking
+
+### Documentation
+
+- **Update CONTEXT.md** if the project state changes
+- **Update the Linear issues** with progress
+- **Update the GitHub Issues** as work is completed
+
+## 8. Production Guidelines
+
+1. **Always update or create issues(s) on Linear and GitHub before starting the work,and after completeing that work, use them to keep record of work like a professional developer do. -- Found a bug or starting work on new feature -> create issue on Github -> work -> update the issue -> repeat.
+2. If some files get too big, create new files to keep track and name them properly so, agent can understand what they contain.
+3. Keep all instruction files in centeralized folder.
+4. The README.md file only contain details about the project like what what project is, what it do, what its features are, etc. Not what is the work is going on in production, and it must not contain information that belongs to Issues on GitHub and Linear.
+5. Agent must always follow production standards defined in STANDARDS.md during.
+6. Prority must be given to bugs, performance, and overall stablity of the project instead of appling new features.
+7. With new features, new test must be created to test the stabilty of features.
+8. If agent commanded to some part in some file, agent should look files which also contain that same information and also update them. For example, repo structure is present in README.md, and AGENTS.md - if they differ, sync the older entry with newer one.
+9. Production Logs must newer be deleted. Production Logs only be update with newer information. If production log files get too big, create new one to record new production logs and write entry at the end of old log file that new logs are entered in different file and write the name of the new log file so, the agent don't update that old log file.
+10. Logs must contain a timestamp for every entry. Logs should contain errors found in project during development. No unnecessary errors should be in logs, only important error for future referrence.
+11. Agent must never make any commit/push directly to 'main' branch. Working branch is 'development'.\n\n## 9. Quick Reference\n",
+- **Update the GitHub PRs** as work is completed
+- **Update the GitHub Actions workflows** if workflows are changed
+- **Update the CodeQL configuration** if code scanning changes
+- **Update the Linear Production Hub project** as progress is made
+- **Update the PRODUCTION_LOG.md** with new entries
+- **Update the CHRONOLOGY.md** with new sessions
+- **Update the DECISIONS.md** with new decisions
+- **Update the IMPLEMENTATION_INVENTORY.md** with new implementations
+- **Update the VALIDATION_EVIDENCE.md** with new validation results
+- **Update the OPEN_WORK.md** with new incomplete tasks
+- **Update the PRODUCTION_STANDARD.md** if standards change
+- **Update the REPOSITORY_STRUCTURE.md** if structure changes
+- **Update the GITHUB_WORKFLOW.md** if workflows change
+- **Update the AGENTS.md** if agent instructions change
+EOF\n", ""
 ## Quick Reference
 
 ### GitHub CLI (`gh`)
@@ -82,6 +144,55 @@ gh issue create \
   --title "FetchGuard v0.2.0 Release" \
   --body "Release notes and changes" \
   --label "release"
+
+### 8. Data Structure Reference
+
+### 8.1 Data Structure Reference
+
+### 8.1 Data Structure Reference
+
+### 8. Data Structure Reference
+
+### 8.1 Data Structure Reference
+- **Data Structure Reference**:
+- **Data Structure Reference**:
+
+### 8.1 Data Structure Reference
+- **Data Structure Reference**:
+- **Data Structure Reference**:
+
+### 8.8 Data Structure Reference
+- **Data Structure Reference**:
+- **Data Structure Reference**:
+- **Data Structure Reference**:
+
+### 9. Quick Reference
+
+### 8.10 Data Structure Reference
+
+### 10. Data Structure Reference
+
+### 10. Data Structure Reference
+
+### 10.10 Data Structure Reference
+
+### 10.10.10 Data Structure Reference
+
+EOF
+"
+"
+"
+" 
+
+### 7. Challenging Problems & Solutions (Continued)
+
+### 8. Stack Exchange Integration (Composio-Enabled)
+
+### Integration Status
+- **Status**: Integrated through Composio platform
+- **Active Connection**: Yes
+- **Primary Use**: Community-sourced knowledge, format detection research, security research
+EOF\n", ""
 
 ## Challenging Problems & Solutions
 
