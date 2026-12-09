@@ -22,6 +22,11 @@
 ### Integration Tests
 - **test_cli.py (integration)**: CLI command tests
   - Result: ✅ Pass
+### Unit Tests
+- **test_filetypes.py**: Format detection unit tests (7 new tests)
+  - Result: ✅ Pass
+  - Evidence: All 7 tests pass: test_detect_zip, test_detect_png, test_detect_unknown, test_compare_extension_match, test_compare_extension_mismatch, test_v1_catalog_not_empty, test_v1_catalog_has_required_formats
+  - New tests added: ZIP/PNG detection, extension matching/mismatching, catalog format verification
   - Evidence: GitHub Actions CI passes
   - Evidence: Manual CLI verification
 

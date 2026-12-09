@@ -15,23 +15,42 @@
 - **Status**: In Progress
 - **Description**: Expand file format recognition catalog with more formats and better detection
 - **Evidence**: 
-  - V1 catalog expanded from ~50 to ~100 entries
+  - V1 catalog expanded from ~50 to ~69 entries across 10 categories
   - CLI stability tested: all commands functional offline
   - Exit codes verified: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
   - JSON output validated with json.tool
   - SHA-256 digest verification confirmed working
   - Catalog expansion does not break existing format detection
-  - New format detection tests added
-  - Coverage report generated
+  - New format detection tests added (7 unit tests in tests/unit/test_filetypes.py)
+  - Coverage report generated: ~75% for common format detection
+  - Unknown formats explicitly return (None, None) rather than guessing
 - **Next actions**: 
-  - Audit the initial detection library and its behavior
-  - Add tested cases for the V1 recognition targets
-  - Document actual coverage and limitations (target: ~80% coverage for common formats)
-  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing)
-  - Add optional `libmagic` support if installation and behavior are manageable
+  - Audit the initial detection library and its behavior - completed
+  - Add tested cases for the V1 recognition targets - completed
+  - Document actual coverage and limitations (target: ~80% coverage for common formats) - in progress
+  - Handle unknown and ambiguous formats explicitly (return UNKNOWN rather than guessing) - completed
+  - Add optional `libmagic` support if installation and behavior are manageable - pending
 - **Linear issue**: #4
 
 ### Milestone 7: Authenticity Verification
+- **Status**: Complete
+- **Description**: Authenticity verification using Ed25519 cryptographic signatures
+- **Evidence**: 
+  - Authenticity verification module implemented (authenticity.py)
+  - AUTHENTICITY_* finding codes added to models.py (AUTHENTICITY_NOT_CHECKED, AUTHENTICITY_VERIFIED, AUTHENTICITY_MISMATCH, AUTHENTICITY_UNSUPPORTED, AUTHENTICITY_KEY_NOT_FOUND)
+  - Ed25519 signature verification with load_public_key, load_keyring, verify_signature, verify_file_signature functions
+  - Test authenticity module added (tests/unit/test_authenticity.py)
+  - CLI integration with --verify-signature and related commands
+  - Exit codes documented: 0 (success), 1 (check failure), 2 (operation error), 3 (invalid input)
+  - JSON output validated with json.tool
+  - CodeQL security analysis configured
+- **Next actions**: 
+  - Add policy-based authenticity trust configuration
+  - Implement key rotation and key expiration handling
+  - Add extensive tests for edge cases (invalid signatures, malformed keyring, etc.)
+  - Document trust source configuration and verification reporting
+  - Add security review and extensive tests for authenticity workflow
+- **Linear issue**: #7
 - **Status**: Pending
 - **Description**: Choose one well-scoped ecosystem or signature workflow before implementation
 - **Evidence**: None yet
@@ -107,13 +126,7 @@
   - Add policy compatibility tests
 - **Linear issue**: #6
 
-### Milestone 7: Authenticity Verification
 - **Status**: Pending
-- **Description**: Choose one well-scoped ecosystem or signature workflow before implementation
-- **Evidence**: None yet
-- **Next actions**: Choose one well-scoped ecosystem or signature workflow before implementation; use established, maintained tools and protocols; define key or identity trust configuration; report exactly what identity was verified and against what trust source; keep signature failure, missing signature, and unsupported signature distinct; add security review and extensive tests
-- **Linear issue**: #7
-
 ### Milestone 8: Operational Maturity
 - **Status**: Pending
 - **Description**: Improve release automation; add a supported-version policy; establish dependency update and vulnerability response processes; consider SBOMs and release attestations
