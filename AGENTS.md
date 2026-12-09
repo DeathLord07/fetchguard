@@ -10,7 +10,7 @@ This is the repository-wide entry point for contributors and coding agents. The 
 4. For history, status, or validation work, consult the applicable records under [agent history](docs/agent/history/).
 5. For any task that adds, moves, renames, or reorganizes files, read [the repository structure and placement policy](docs/agent/reference/REPOSITORY_STRUCTURE.md) first.
 6. Inspect relevant source, tests, configuration, and documentation.
-7. Check the active branch and working-tree state. Do not work directly on `main`.
+7. Check the active branch and working-tree state. Never work directly on `main` or `development`; create a task-specific branch from the latest intended base.
 8. Check related GitHub issues and pull requests when the task concerns tracked work. Treat live tracker state as authoritative.
 
 ## Automatic Integration Discovery and Skill Loading
@@ -81,15 +81,18 @@ Follow [the continuous improvement skill](docs/agent/skills/CONTINUOUS_IMPROVEME
 
 - Read `docs/agent/skills/SKILLS.md` and relevant individual skill files for integration discovery, Markdown editing, and specialized workflows.
 - Use `lilmd` for targeted Markdown section operations when it is available and applicable.
-- Do not claim that `lilmd` was used if it was not. If it is unavailable, obtain authorization before using another editing method.
+- Do not claim that `lilmd` was used if it was not. If unavailable, use ordinary safe file-editing capabilities, inspect the full diff, and validate the result; do not install tools or dependencies without authorization.
 - Keep documentation factual and consistent with the current repository. Mark unverified implementation, CI, issue, and milestone status as unverified.
 - Keep historical records append-only where the record itself requires it; do not rewrite history to make an event appear different.
 
 ## Git Workflow
 
 - Work on a task-specific branch created from the intended base branch.
-- Never commit or push directly to `main`.
-- Do not push or create a pull request unless the user or task explicitly requests it.
+- Never work directly on `main` or `development`.
+- Do not commit or push any branch unless the user explicitly authorizes that operation; editing files does not imply commit/push authorization.
+- Do not create a pull request, merge, promote a branch, or mutate GitHub issue content/state unless the user explicitly authorizes that specific operation.
+- The user alone controls promotion from `development` to `main`.
+- Use local Git and, when installed and authenticated, GitHub CLI (`gh`) as fallbacks when a hosted GitHub connector is unavailable; verify remote actions rather than assuming success.
 - Before committing, review the complete diff and run relevant validation.
 - Use descriptive commit messages and report validation that could not be run.
 
