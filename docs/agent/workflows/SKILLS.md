@@ -38,10 +38,14 @@ Before work:
 
 After work:
 1. Run relevant tests and checks.
-2. Review the diff.
-3. Proactively update the repository structure reference, agent index, and affected links when paths or documentation navigation change; do not wait for a separate user request.
-4. Update historical records only when appropriate and consistent with their append-only rules.
-5. Report what was changed and what was not validated.
+2. Review the complete diff.
+3. Perform the mandatory documentation impact review in root `AGENTS.md`; update every triggered document in the same task.
+4. Keep `CONTEXT.md` synchronized with stable product and repository facts, and `SKILLS.md` synchronized with actual tools, integrations, and repeatable workflows. Do not leave these updates for a later cleanup pass.
+5. Update `REPOSITORY_STRUCTURE.md`, `IMPLEMENTATION_INVENTORY.md`, and `INDEX.md` when their respective path, inventory, or navigation triggers occur.
+6. Append a dated `PRODUCTION_LOG.md` entry for every meaningful completed task. Never rewrite or delete existing production-log entries.
+7. Update `DECISIONS.md`, `OPEN_WORK.md`, and `CHRONOLOGY.md` only when their documented triggers apply and evidence supports the update.
+8. Add validation to `VALIDATION_EVIDENCE.md` only for commands actually executed and results actually observed; include what was not run.
+9. Verify changed links, path references, and any documented tree; report files updated, files reviewed but unchanged, and validation not performed.
 
 ## Integrations
 

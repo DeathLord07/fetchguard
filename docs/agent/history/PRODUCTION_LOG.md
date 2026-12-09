@@ -475,3 +475,13 @@
 - **GitHub issues**: #15 and #16 created for testing problems
 - **Production standards**: Maintained per STANDARD.md
 - **Production log**: Entry documented for future reference
+
+### Date: 2026-12-09
+- **Event**: Agent documentation maintenance requirements strengthened
+- **Actions**:
+  - Added direct links from root AGENTS.md to the agent index, project context, standards, skills, GitHub workflow, implementation inventory, repository structure policy, and history records.
+  - Added a mandatory documentation impact review with update triggers for context, skills, standards, workflows, index, repository structure, implementation inventory, decisions, open work, production log, validation evidence, and chronology.
+  - Required append-only production-log entries for meaningful completed tasks and evidence-only validation records.
+  - Expanded SKILLS.md post-task workflow to require same-task synchronization of affected documentation.
+- **Files updated**: AGENTS.md, docs/agent/workflows/SKILLS.md, docs/agent/history/PRODUCTION_LOG.md
+- **Validation**: Documentation review only; automated tests, Markdown lint, and link checks not run.
