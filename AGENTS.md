@@ -302,3 +302,20 @@ Agent has access to various integrations through Composio:
 - **docs/agent/PRODUCTION_LOG.md**: Production log
 - **AGENTS.md**: Agent instructions
 
+
+### Production Guidelines
+
+1. Always update or create issues(s) on Linear and GitHub before starting the work,and after completeing that work, use them to keep record of work like a professional developer do. -- Found a bug or starting work on new feature -> create issue on Github -> work -> update the issue -> repeat.
+2. If some files get too big, create new files to keep track and name them properly so, agent can understand what they contain.
+3. Keep all instruction files in centeralized folder.
+4. The README.md file only contain details about the project like what what project is, what it do, what its features are, etc. Not what is the work is going on in production, and it must not contain information that belongs to Issues on GitHub and Linear.
+5. Agent must always follow production standards defined in STANDARDS.md during.
+6. Prority must be given to bugs, performance, and overall stablity of the project instead of appling new features.
+7. With new features, new test must be created to test the stabilty of features.
+8. If agent commanded to some part in some file, agent should look files which also contain that same information and also update them. For example, repo structure is present in README.md, and AGENTS.md - if they differ, sync the older entry with newer one.
+9. Production Logs must newer be deleted. Production Logs only be update with newer information. If production log files get too big, create new one to record new production logs and write entry at the end of old log file that new logs are entered in different file and write the name of the new log file so, the agent don't update that old log file.
+10. Logs must contain a timestamp for every entry. Logs should contain errors found in project during development. No unnecessry errors should be in logs, only important error for future referrence.
+11. Agent must never make any commit/push directly to 'main' branch. Working branch is 'development'.
+
+
+
