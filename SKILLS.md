@@ -173,5 +173,69 @@ This section documents difficult problems the agent may encounter and their effi
 4. **Use composio_multi_execute_tool** for independent tools to save time
 5. **Set session_id** for all workflows to maintain state across calls
 6. **Read tool schemas** before providing arguments to prevent execution errors
+
+### 7. Heredoc Complexity in Production Scripts
+**Problem**: The heredoc approach is failing because of the complexity and length. Let me use Python to write the file instead, which will be more reliable.
+- **Symptom**: Heredoc syntax errors, variable expansion issues, length limitations, quoting nightmares when dealing with complex multi-line content
+- **Solution**:
+  - Use Python `write()` calls with proper string handling for complex multi-line content
+  - Use Python triple-quoted strings (`"""..."""` or `'''...'''`) for fixed content
+  - For dynamic content, use f-strings with proper escaping
+  - Store complex content in external data files and read them in Python
+  - Use Python's `textwrap.dedent()` for dedenting multi-line strings
+  - Example pattern:
+    ```python
+    content = """\
+    This is complex multi-line content
+    that would be difficult in a heredoc.
+    It can include $variables and special characters
+    more reliably with Python.
+    """
+    with open('path/to/file', 'w') as f:
+        f.write(content)
+    ```
+
+### 8. Large File Write Operations
+**Problem**: Performance issues when writing large files or many small files.
+- **Symptom**: Slow write operations, memory issues, incomplete writes
+- **Solution**:
+  - Use streaming writes with `shutil.copyfileobj()`
+  - Use chunked writing for very large files
+  - Batch file operations and close files properly
+  - Consider using `pathlib.Path.write_text()` for simpler cases
+  - For very large operations, consider using temporary files and rename
+
+### 6. Sentry Event Capture
+**Problem**: Errors not appearing in Sentry dashboard.
+- **Symptom**: `SENTRY_CAPTURE_EXCEPTION` returns success but no events visible
+- **Solution**:
+  - Verify Sentry DSN is correctly configured
+  - Check event format matches Sentry expectations
+  - Ensure exception has proper traceback information
+  - Verify project access permissions in Sentry
+
+## Quick Reference: Problem-Solution Pairs
+
+| Problem | Solution | Time to Resolve |
+|---------|----------|-----------------|
+| SSL verification failure | `--trusted-host` flag or custom CA | 2-5 minutes |
+| Linear issue not found | List issues or use issue number | 1-3 minutes |
+| Git merge conflict | `git rerere` or `git lfs` | 5-15 minutes |
+| GitHub Actions not triggering | List workflows, check name | 2-5 minutes |
+| Format detection failure | Check magic bytes, catalog entries | 2-5 minutes |
+| Composio tool failure | Verify connections, schema compliance | 3-8 minutes |
+| Sentry not capturing | Check DSN, event format | 3-5 minutes |
+| Heredoc complexity | Use Python to write files | 2-5 minutes |
+| Large file writes | Use streaming/chunked writes | 2-5 minutes |
+
+## Production Workflow Tips
+
+1. **Always check the "Pitfalls" section** in each integration before executing
+2. **Use the Quick Reference table** above for fastest problem resolution
+3. **Document new problems** in SKILLS.md after resolution for future reference
+4. **Use composio_multi_execute_tool** for independent tools to save time
+5. **Set session_id** for all workflows to maintain state across calls
+6. **Read tool schemas** before providing arguments to prevent execution errors
+This section should be the first place the agent checks when encountering difficult problems, significantly reducing search time and token usage during production work.
 This section should be the first place the agent checks when encountering difficult problems, significantly reducing search time and token usage during production work.
 ```
