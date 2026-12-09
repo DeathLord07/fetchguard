@@ -14,6 +14,15 @@ For each new validation entry, record:
 ## Current Branch
 No fresh test, lint, type-check, build, or CI run is asserted by this document. Run the applicable checks on the current branch before reporting validation success.
 
+## Static Source Review — 2026-12-09
+- **Target:** `development` at `6196acafeaee540e492c197904b32b2a53a92cad`.
+- **Method:** Read-only inspection of repository source and workflow files through GitHub.
+- **Observed:** Downloader writes directly to the requested output path before optional digest verification; failure handlers can reference `final_path` before assignment; configured connect/read timeouts are not passed through; URL metadata retains the raw URL while the sanitizer does not redact URL user-info; no explicit HTTPS-default or HTTPS-to-HTTP redirect downgrade policy is present in the inspected downloader; Ed25519 file verification reads the entire file into memory; missing checksum entries are represented as UNKNOWN and require aggregation/exit-code regression coverage.
+- **Tracked follow-up:** GitHub Issues [#17–#23](https://github.com/DeathLord07/fetchguard/issues/17) and coordination issue [#24](https://github.com/DeathLord07/fetchguard/issues/24).
+- **Commands run:** None. This was a static source review only.
+- **Tests, lint, type checking, build, and runtime behavior:** Not run and therefore unverified.
+- **Limitations:** Findings are scoped to the inspected commit and files. Re-check the latest branch source before implementation or release decisions.
+
 ## Historical Claims
 Earlier versions of this file contained repeated summaries claiming specific command, module, test, CI, CodeQL, and exit-code verification. Those summaries were duplicated and included repository-history statements that conflict with other records. They are not treated as current evidence here.
 
