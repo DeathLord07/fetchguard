@@ -1,133 +1,34 @@
 # FetchGuard Implementation Inventory
 
-## Core Modules
+This inventory is an orientation aid. File existence and behavior must be confirmed against the current branch before making implementation claims.
 
-### models.py
-- **Purpose**: Typed finding/report models with enums
-- **Files involved**: src/fetchguard/models.py
-- **Git evidence**: Git commit history shows model creation
-- **Test evidence**: tests/unit/test_models.py
-- **Known gaps**: None
+## Python Package
 
-### hashing.py
-- **Purpose**: Streaming SHA-256 computation
-- **Files involved**: src/fetchguard/hashing.py
-- **Git evidence**: Git commit history shows hash computation creation
-- **Test evidence**: tests/unit/test_hashing.py
-- **Known gaps**: None
+The package is located at `fetchguard/` (root-level package layout).
 
-### filetypes.py
-- **Purpose**: Magic signature format detection (50+ formats)
-- **Files involved**: src/fetchguard/filetypes.py
-- **Git evidence**: Git commit history shows format detection creation
-- **Test evidence**: tests/unit/test_filetypes.py
-- **Known gaps**: None
+| Area | Responsibility described by project documentation |
+|---|---|
+| `models.py` | Finding and report data models |
+| `hashing.py` | SHA-256 hashing |
+| `filetypes.py` | File-format recognition |
+| `checksums.py` | Checksum-manifest parsing and verification |
+| `downloader.py` | Download handling |
+| `reporting.py` | Human-readable and JSON reports |
+| `cli.py` | Command-line interface |
+| `config.py` | Configuration |
 
-### checksums.py
-- **Purpose**: SHA-256SUMS manifest parsing and verification
-- **Files involved**: src/fetchguard/checksums.py
-- **Git evidence**: Git commit history shows checksum parsing creation
-- **Test evidence**: tests/unit/test_checksums.py
-- **Known gaps**: None
+Confirm exact filenames, symbols, and current behavior in source. The table describes documented responsibilities, not a fresh code review.
 
-### downloader.py
-- **Purpose**: HTTP streaming download with timeouts and size limits
-- **Files involved**: src/fetchguard/downloader.py
-- **Git evidence**: Git commit history shows downloader creation
-- **Test evidence**: None (download testing requires network)
-- **Known gaps**: Network-dependent testing
+## Tests
 
-### reporting.py
-- **Purpose**: Human-readable and JSON output rendering
-- **Files involved**: src/fetchguard/reporting.py
-- **Git evidence**: Git commit history shows reporting creation
-- **Test evidence**: Tests verify human-readable and JSON output
-- **Known gaps**: None
+Tests are located under `tests/`. The README and historical inventory describe unit and integration tests, but test counts and current coverage are not asserted here. Inspect the current test tree and run the suite for verified results.
 
-### cli.py
-- **Purpose**: argparse CLI (inspect/verify/fetch commands)
-- **Files involved**: src/fetchguard/cli.py
-- **Git evidence**: Git commit history shows CLI creation
-- **Test evidence**: tests/unit/test_cli.py, tests/integration/test_cli.py
-- **Known gaps**: None
+## Evidence Rules
+- A source file existing does not prove its behavior is correct.
+- A test file existing does not prove the test currently passes.
+- A historical validation result does not prove the current branch passes.
+- Record test commands, environment, date, and observed result in `VALIDATION_EVIDENCE.md`.
+- Keep known gaps separate from confirmed defects.
 
-### models.py
-- **Purpose**: Typed finding/report models with enums
-- **Files involved**: src/fetchguard/models.py
-- **Git evidence**: Git commit history shows model creation
-- **Test evidence**: tests/unit/test_models.py
-- **Known gaps**: None
-
-### config.py
-- **Purpose**: TOML user configuration
-- **Files involved**: src/fetchguard/config.py
-- **Git evidence**: Git commit history shows config creation
-- **Test evidence**: None
-- **Known gaps**: None
-
-## Test Files
-
-### test_hashing.py
-- **Purpose**: Unit tests for hashing module
-- **Files involved**: tests/unit/test_hashing.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests pass for SHA-256 computation
-- **Known gaps**: None
-
-### test_filetypes.py
-- **Purpose**: Unit tests for filetype detection
-- **Files involved**: tests/unit/test_filetypes.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests verify format detection
-- **Known gaps**: None
-
-### test_checksums.py
-- **Purpose**: Unit tests for checksums module
-- **Files involved**: tests/unit/test_checksums.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests verify checksum verification
-- **Known gaps**: None
-
-### test_models.py
-- **Purpose**: Unit tests for models module
-- **Files involved**: tests/unit/test_models.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests verify model structures
-- **Known gaps**: None
-
-### test_cli.py
-- **Purpose**: Unit tests for CLI module
-- **Files involved**: tests/unit/test_cli.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests verify CLI output
-- **Known gaps**: None
-
-### test_cli.py (integration)
-- **Purpose**: Integration tests for CLI
-- **Files involved**: tests/integration/test_cli.py
-- **Git evidence**: Git commit history shows test creation
-- **Test evidence**: Tests verify CLI commands work
-- **Known gaps**: Network-dependent tests
-
-## Implementation Gaps
-
-### Known Gaps
-- Download testing requires network (download testing)
-- CodeQL code scanning has .mds exclusion
-- Some test files need network-dependent testing
-- Some features pending (Milestones #4-17)
-
-### Pending Features
-- Milestone 4: Recognition Catalog Expansion
-- Milestones #5-17: Roadmap milestones
-
-### Known Limitations
-- Format detection doesn't prove file safety
-- Hash match doesn't establish authenticity
-- Detection doesn't prove validation
-- Some features require network access
-- Some features pending milestones
-
-### Future Implementation Plan
-- Milestone 4: Recognition Catalog Expansion
-- Milestones #5-17: Roadmap milestones
+## Pending Implementation
+Use current GitHub Issues and pull requests to determine pending feature work. Do not infer milestone completion from this inventory or copy stale roadmap statuses into it.
