@@ -9,6 +9,9 @@ description = "A Python 3.13 CLI tool for inspecting downloaded files, detecting
 requires-python = ">=3.13"
 license = {text = "MIT"}
 keywords = ["security", "inspection", "checksum", "file-type detection"]
+dependencies = [
+    "cryptography>=41.0.0",
+]
 
 [project.optionalDependencies]
 dev = [

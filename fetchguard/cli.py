@@ -13,6 +13,11 @@ import argparse
 import sys
 from pathlib import Path
 
+from fetchguard.authenticity import (
+    AuthenticityError,
+    load_keyring,
+    verify_file_signature_against_keyring,
+)
 from fetchguard.checksums import verify_checksum
 from fetchguard.downloader import (
     DownloadError,
@@ -84,6 +89,18 @@ def main(argv: list[str] | None = None) -> None:
     verify_parser.add_argument(
         "--checksums",
         help="Path to a checksum manifest file",
+    )
+    verify_parser.add_argument(
+        "--signature",
+        help="Path to a signature file to verify",
+    )
+    verify_parser.add_argument(
+        "--keyring",
+        help="Path to a JSON keyring file for signature verification",
+    )
+    verify_parser.add_argument(
+        "--key-id",
+        help="Key ID to use for signature verification",
     )
     verify_parser.add_argument(
         "--json", action="store_true", help="Emit machine-readable JSON output"
@@ -444,6 +461,113 @@ def do_verify(args):
             checksum_algorithm="sha256",
             findings=findings,
             result=ReportResult.INCOMPLETE,
+        )
+
+    # Verify signature if --signature is provided
+    if args.signature:
+        if not args.keyring:
+            findings.append(
+                Finding(
+                    code=FindingCode.AUTHENTICITY_UNSUPPORTED,
+                    status=FindingStatus.FAIL,
+                    message=(
+                        "--signature requires --keyring to be specified"
+                    ),
+                    check_name="authenticity-verification",
+                )
+            )
+        elif not args.key_id:
+            findings.append(
+                Finding(
+                    code=FindingCode.AUTHENTICITY_UNSUPPORTED,
+                    status=FindingStatus.FAIL,
+                    message=(
+                        "--signature requires --key-id to be specified"
+                    ),
+                    check_name="authenticity-verification",
+                )
+            )
+        else:
+            try:
+                keyring = load_keyring(args.keyring)
+            except AuthenticityError as error:
+                findings.append(
+                    Finding(
+                        code=FindingCode.AUTHENTICITY_UNSUPPORTED,
+                        status=FindingStatus.FAIL,
+                        message=f"Cannot load keyring: {error}",
+                        check_name="authenticity-verification",
+                    )
+                )
+            else:
+                is_valid, verified_key_id = verify_file_signature_against_keyring(
+                    keyring,
+                    args.key_id,
+                    args.signature,
+                    str(file_path),
+                )
+                if verified_key_id is None:
+                    # Key not found in keyring
+                    if args.key_id not in keyring:
+                        findings.append(
+                            Finding(
+                                code=FindingCode.AUTHENTICITY_KEY_NOT_FOUND,
+                                status=FindingStatus.FAIL,
+                                message=(
+                                    f"Key '{args.key_id}' not found in keyring"
+                                ),
+                                check_name="authenticity-verification",
+                            )
+                        )
+                    else:
+                        # Key found but signature invalid
+                        findings.append(
+                            Finding(
+                                code=FindingCode.AUTHENTICITY_MISMATCH,
+                                status=FindingStatus.FAIL,
+                                message=(
+                                    f"Signature verification failed: "
+                                    f"signature does not match file for "
+                                    f"key '{args.key_id}'"
+                                ),
+                                check_name="authenticity-verification",
+                            )
+                        )
+                else:
+                    findings.append(
+                        Finding(
+                            code=FindingCode.AUTHENTICITY_VERIFIED,
+                            status=FindingStatus.PASS,
+                            message=(
+                                f"Signature verified using key "
+                                f"'{verified_key_id}'"
+                            ),
+                            check_name="authenticity-verification",
+                            evidence={
+                                "key_id": verified_key_id,
+                                "signature_file": args.signature,
+                            },
+                        )
+                    )
+
+        # Update report to include signature verification results
+        any_fail = any(f.status == FindingStatus.FAIL for f in findings)
+        any_pass = any(f.status == FindingStatus.PASS for f in findings)
+
+        report = CheckReport(
+            operation="verify",
+            file_path=str(file_path),
+            supplied_digest=report.supplied_digest,
+            computed_digest=compute_sha256(str(file_path)),
+            checksum_algorithm="sha256",
+            findings=findings,
+            result=ReportResult.CHECKS_FAILED
+            if any_fail
+            else (
+                ReportResult.CHECKS_PASSED
+                if any_pass
+                else ReportResult.INCOMPLETE
+            ),
         )
 
     # Render output
