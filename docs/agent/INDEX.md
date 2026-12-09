@@ -10,12 +10,13 @@ This is the authoritative navigation map for coding agents. The root `README.md`
 | Add, move, rename, or organize files | [Repository structure and file placement policy](reference/REPOSITORY_STRUCTURE.md), then inspect the current branch tree |
 | Understand product behavior and verified project facts | [Project context](getting-started/CONTEXT.md), then root `README.md` |
 | Change code, tests, security behavior, or release process | [Production standards](standards/STANDARD.md) |
-| Edit Markdown or use agent integrations | [Agent skills and tooling](workflows/SKILLS.md) |
+| Edit Markdown or use agent integrations | [Agent skills index](skills/SKILLS.md), then the relevant skill file |
 | Change branches, commits, issues, or pull requests | [GitHub workflow](workflows/GITHUB_WORKFLOW.md) |
 | Understand repository paths and future file placement | [Repository structure](reference/REPOSITORY_STRUCTURE.md) |
 | Inspect the documented source/test inventory | [Implementation inventory](reference/IMPLEMENTATION_INVENTORY.md) |
 | Review historical decisions or project events | Relevant files under [history](history/) |
 | Check recorded validation | [Validation evidence](history/VALIDATION_EVIDENCE.md), then verify current branch results independently |
+| Improve engineering processes or agent workflows | [Continuous improvement system](improvement/IMPROVEMENT_SYSTEM.md), backlog, and quality gates |
 
 ## Document Catalog
 
@@ -26,8 +27,18 @@ This is the authoritative navigation map for coding agents. The root `README.md`
 - [STANDARD.md](standards/STANDARD.md) — engineering quality, security, testing, compatibility, documentation, and release requirements.
 
 ### Workflows
-- [SKILLS.md](workflows/SKILLS.md) — Markdown editing, agent workflow, integrations, and evidence principles.
 - [GITHUB_WORKFLOW.md](workflows/GITHUB_WORKFLOW.md) — GitHub contribution and repository workflow.
+
+### Skills
+- [SKILLS.md](skills/SKILLS.md) — skill directory, automatic discovery, and loading rules.
+- Individual integration and workflow instructions are under [skills](skills/).
+
+### Improvement system
+- [IMPROVEMENT_SYSTEM.md](improvement/IMPROVEMENT_SYSTEM.md) — evidence-driven improvement process.
+- [IMPROVEMENT_BACKLOG.md](improvement/IMPROVEMENT_BACKLOG.md) — evidence-backed candidates.
+- [QUALITY_GATES.md](improvement/QUALITY_GATES.md) — validation gates and reporting states.
+- [AGENT_RETROSPECTIVES.md](improvement/AGENT_RETROSPECTIVES.md) — reusable lessons.
+- [IMPROVEMENT_HISTORY.md](improvement/IMPROVEMENT_HISTORY.md) — append-only adopted improvements.
 
 ### Reference
 - [REPOSITORY_STRUCTURE.md](reference/REPOSITORY_STRUCTURE.md) — verified repository layout, recommended file locations, growth guidance, and autonomous structure-maintenance rules.

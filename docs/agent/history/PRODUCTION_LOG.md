@@ -485,3 +485,17 @@
   - Expanded SKILLS.md post-task workflow to require same-task synchronization of affected documentation.
 - **Files updated**: AGENTS.md, docs/agent/workflows/SKILLS.md, docs/agent/history/PRODUCTION_LOG.md
 - **Validation**: Documentation review only; automated tests, Markdown lint, and link checks not run.
+
+
+### Date: 2026-12-09
+- **Event**: Modular agent skills and continuous engineering improvement system
+- **Actions**:
+  - Added mandatory start-of-task and just-in-time integration discovery and skill loading to root AGENTS.md.
+  - Moved the skills index to docs/agent/skills/SKILLS.md and created focused integration/workflow skill files for GitHub, Linear, Sentry, Stack Exchange, GitHub Actions, Markdown editing, research, testing, documentation maintenance, integration discovery, and continuous improvement.
+  - Established improvement system, evidence-backed backlog, quality gates, retrospective template, and append-only improvement history.
+  - Updated agent index, repository structure, and durable documentation decisions.
+  - Preserved runtime availability checks, approval boundaries, privacy controls, and prohibition on silently weakening safeguards.
+- **Files updated**: AGENTS.md, docs/agent/INDEX.md, docs/agent/reference/REPOSITORY_STRUCTURE.md, docs/agent/history/DECISIONS.md, docs/agent/history/PRODUCTION_LOG.md
+- **Files added**: docs/agent/skills/*.md, docs/agent/improvement/*.md
+- **Files moved**: docs/agent/workflows/SKILLS.md to docs/agent/skills/SKILLS.md
+- **Validation**: GitHub tree/commit operations and documentation contents reviewed. Automated Markdown lint, link validation, and application tests not run.

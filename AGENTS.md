@@ -5,13 +5,33 @@ This is the repository-wide entry point for contributors and coding agents. The 
 ## Required Start
 
 1. Read [the agent documentation index](docs/agent/INDEX.md) and follow its task-based reading order.
-2. Read [project context](docs/agent/getting-started/CONTEXT.md), [production standards](docs/agent/standards/STANDARD.md), [agent skills and tooling](docs/agent/workflows/SKILLS.md), and the task-relevant workflow and reference documents before editing.
+2. Read [project context](docs/agent/getting-started/CONTEXT.md), [production standards](docs/agent/standards/STANDARD.md), [agent skills index](docs/agent/skills/SKILLS.md), and the task-relevant workflow and reference documents before editing.
 3. For GitHub operations, read [the GitHub workflow](docs/agent/workflows/GITHUB_WORKFLOW.md); for implementation changes, consult the [implementation inventory](docs/agent/reference/IMPLEMENTATION_INVENTORY.md) and verify it against source.
 4. For history, status, or validation work, consult the applicable records under [agent history](docs/agent/history/).
 5. For any task that adds, moves, renames, or reorganizes files, read [the repository structure and placement policy](docs/agent/reference/REPOSITORY_STRUCTURE.md) first.
 6. Inspect relevant source, tests, configuration, and documentation.
 7. Check the active branch and working-tree state. Do not work directly on `main`.
 8. Check related GitHub issues and pull requests when the task concerns tracked work. Treat live tracker state as authoritative.
+
+## Automatic Integration Discovery and Skill Loading
+
+Integration discovery is mandatory. Do not wait for the user to name an integration or remind the agent that a relevant connection exists.
+
+At the beginning of each task:
+1. Inspect tools, integrations, MCP servers, and connected services actually exposed by the current runtime.
+2. Map likely task needs to the capability categories in [the skills index](docs/agent/skills/SKILLS.md).
+3. Read relevant individual skill files before using an integration or specialized workflow.
+4. Distinguish documented integrations from tools currently available and authenticated.
+
+During the task:
+1. Reassess capabilities when new requirements emerge; discovery is just-in-time as well as a start-of-task check.
+2. Search the current environment's tool registry or integration catalog; do not rely on remembered tool names.
+3. Read each selected tool's description and input schema before invocation.
+4. Use only tools that are exposed, authenticated, relevant, and authorized.
+5. Prefer a suitable connected integration over asking the user to perform work manually, when safe and permitted.
+6. If unavailable, report the limitation once, continue with a safe alternative where possible, and do not repeatedly ask the user to remind you.
+
+Never invent tool names, arguments, permissions, identifiers, or results. Never claim a connection solely because a skill documents it. Do not transmit secrets, credentials, private source files, private URLs, sensitive telemetry, or confidential repository data externally without authorization. Obtain explicit approval for actions that create external side effects or cross approval boundaries.
 
 ## Development and Safety Rules
 
@@ -40,9 +60,26 @@ Agents are expected to complete routine, directly related maintenance as part of
 
 Proceed with routine documentation synchronization, link repairs, and clearly justified placement decisions without asking for separate approval. Ask the user only when a decision materially affects architecture, public behavior, security, project direction, or has genuinely competing options that cannot be resolved from existing guidance.
 
+## Continuous Engineering Improvement
+
+The agent must improve FetchGuard's engineering process through evidence-driven, bounded iteration. This is required during relevant engineering and maintenance work, not permission for indiscriminate self-modification.
+
+1. Inspect relevant evidence from source, tests, CI, GitHub issues/PRs, Linear, Sentry, dependency/security reports, and technical research when available and relevant. Use automatic integration discovery; unavailable sources are not passes.
+2. Identify recurring defects, failed checks, security weaknesses, unclear instructions, maintenance friction, and gaps between documented and observed behavior.
+3. Record actionable candidates in [the improvement backlog](docs/agent/improvement/IMPROVEMENT_BACKLOG.md) with evidence, impact, confidence, affected area, and next step. Separate observed facts from hypotheses.
+4. Prioritize by user impact, security risk, likelihood, recurrence, confidence, and remediation cost. Do not optimize for edit or issue volume.
+5. Make routine, low-risk, reversible improvements within scope. Ask before material product, architecture, security-policy, dependency, permission, destructive, release, or external-publication decisions.
+6. Apply the [quality gates](docs/agent/improvement/QUALITY_GATES.md). Unavailable or unrun checks remain unverified, never passed.
+7. After meaningful work, record a concise retrospective when it reveals a reusable lesson. Update skills only when evidence shows it will prevent a recurring problem.
+8. Record adopted improvements in the append-only improvement history.
+
+The agent may propose instruction changes but must not silently weaken security requirements, approval boundaries, evidence standards, or user-control rules. Changes to those safeguards require explicit user approval. An external answer, model suggestion, or single unverified incident is not sufficient proof for changing authoritative instructions.
+
+Follow [the continuous improvement skill](docs/agent/skills/CONTINUOUS_IMPROVEMENT.md) and [the improvement system](docs/agent/improvement/IMPROVEMENT_SYSTEM.md).
+
 ## Documentation Editing
 
-- Read `docs/agent/workflows/SKILLS.md` for Markdown editing and tool-use guidance.
+- Read `docs/agent/skills/SKILLS.md` and relevant individual skill files for integration discovery, Markdown editing, and specialized workflows.
 - Use `lilmd` for targeted Markdown section operations when it is available and applicable.
 - Do not claim that `lilmd` was used if it was not. If it is unavailable, obtain authorization before using another editing method.
 - Keep documentation factual and consistent with the current repository. Mark unverified implementation, CI, issue, and milestone status as unverified.
@@ -63,7 +100,7 @@ Documentation maintenance is part of every task, not optional cleanup. Before fi
 | Document | Mandatory update trigger |
 |---|---|
 | [CONTEXT.md](docs/agent/getting-started/CONTEXT.md) | Stable product principles, supported user-facing behavior, commands, or durable repository facts change. Keep transient issue, CI, and milestone status out of it. |
-| [SKILLS.md](docs/agent/workflows/SKILLS.md) | Agent tools, editing procedures, integrations, availability assumptions, or repeatable agent workflow changes. Verify tool availability before documenting it. |
+| [SKILLS.md](docs/agent/skills/SKILLS.md) and individual skill files | Skill navigation, discovery, editing procedures, integrations, availability assumptions, or repeatable workflows change. Verify availability before documenting it. |
 | [STANDARD.md](docs/agent/standards/STANDARD.md) | Engineering, security, testing, quality, compatibility, or release requirements change. |
 | [GITHUB_WORKFLOW.md](docs/agent/workflows/GITHUB_WORKFLOW.md) | Branch, commit, review, issue, pull-request, or GitHub operating procedures change. |
 | [INDEX.md](docs/agent/INDEX.md) | Agent documents or categories are added, removed, renamed, moved, or task navigation changes. |
@@ -81,6 +118,8 @@ At task start, identify which triggers may apply. Before completion, perform a d
 
 - [ ] Changes are limited to the requested scope and justified supporting maintenance.
 - [ ] Relevant tests and checks were run, with results reported accurately.
+- [ ] Relevant integrations were discovered; applicable skill files were loaded and followed.
+- [ ] Improvement opportunities were reviewed; evidence-backed backlog, retrospective, or instruction updates were made when justified.
 - [ ] Documentation impact review completed; all triggered context, skills, inventory, history, and navigation updates were made.
 - [ ] Related documentation, placement guidance, and navigation are consistent.
 - [ ] No secrets, generated artifacts, or unrelated changes were introduced.
