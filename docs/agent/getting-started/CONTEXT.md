@@ -42,7 +42,7 @@ The README describes the currently documented user-facing behavior. Treat claims
 - Root `README.md`: user-facing behavior and usage
 - [Production standards](../standards/STANDARD.md): engineering, security, testing, and release standards
 - Root `AGENTS.md`: contributor and coding-agent workflow
-- [Agent skills](../workflows/SKILLS.md): agent tools and integration guidance
+- [Agent skills](../skills/SKILLS.md): agent tools and integration guidance
 - [Agent documentation index](../INDEX.md): navigation and task-based reading order
 - [Repository structure](../reference/REPOSITORY_STRUCTURE.md): file placement and structure maintenance policy
 - `../history/`: historical records and validation evidence
