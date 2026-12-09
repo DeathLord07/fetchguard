@@ -40,6 +40,25 @@
 2. **Review plan.md** for the roadmap and milestones
 3. **Check the STANDARD.md file** for production standards
 4. **Review the Linear issues** for the current status
+1. **Update the Linear issues** with progress
+2. **Update the GitHub Issues** as work is completed
+3. **Run the multi-phase stability test** (test_stability.py) to verify stability
+4. **Add new tests** for new functionality
+5. **Update the documentation** as needed
+6. **Commit and push** changes to the GitHub repository
+7. **Update the Linear issues** with progress
+8. **Use lilmd** for efficient document management when files grow large
+9. **Update the Linear issues** with progress
+### After Working
+1. **Update the Linear issues** with progress
+2. **Update the GitHub Issues** as work is completed
+3. **Run the multi-phase stability test** (test_stability.py) to verify stability
+4. **Add new tests** for new functionality
+5. **Update the documentation** as needed
+6. **Commit and push** changes to the GitHub repository
+7. **Update the Linear issues** with progress
+8. **Use lilmd** for efficient document management when files grow large
+9. **Update the Linear issues** with progress
 5. **Review the GitHub Issues** for open tasks
 6. **Create or update Linear issue** to record progress start
 7. **Create or update GitHub Issue** to record progress start
@@ -52,6 +71,18 @@
 2. **Update the GitHub Issues** as work is completed
 3. **Create GitHub Issues** for any issues found during testing
 4. **Run the multi-phase stability test** (test_stability.py) to verify stability before marking complete
+- **Read the CONTEXT.md file** for the project context and decisions.
+- **Review the plan.md** for the project roadmap and milestones
+- **Follow the STANDARD.md** file for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the Linear issues** for the current status
+- **Read the GitHub Issues** for open tasks
+- **Read the GitHub PRs** for pending changes
+- **Read the GitHub Actions workflows** for CI/CD
+- **Read the CodeQL configuration** for code scanning
+- **Read the Linear Production Hub** project for milestone tracking
+- **Read the SKILLS.md file** for agent integrations and problem-solving solutions
+EOF
 5. **Add new tests** for new functionality
 6. **Commit and push** changes to the GitHub repository
 7. **Update the Linear issues** with progress
@@ -62,6 +93,18 @@
 10. **Review the Linear Production Hub project** for milestone tracking
 
 ### Working
+- **Read the CONTEXT.md file** for the project's current state and decisions
+- **Review the plan.md** for the project roadmap and milestones
+- **Follow the STANDARD.md file** for production standards
+- **Read the AGENTS.md file** for agent instructions
+- **Review the Linear issues** for the current status
+- **Read the GitHub Issues** for open tasks
+- **Read the GitHub PRs** for pending changes
+- **Read the GitHub Actions workflows** for CI/CD
+- **Read the CodeQL configuration** for code scanning
+- **Read the Linear Production Hub** project for milestone tracking
+- **Read the SKILLS.md file** for agent integrations and problem-solving solutions
+EOF
 1. **Update the Linear issues** with progress
 2. **Update the GitHub Issues** as work is completed
 3. **Run the multi-phase stability test** (test_stability.py) to verify stability

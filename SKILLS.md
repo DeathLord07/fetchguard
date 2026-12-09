@@ -7,6 +7,135 @@
 - List states, list labels, list projects
 - Update issue, create issue, remove label
 - Pitfalls: labelIds replaces entire set, empty array clears all
+
+### 5. lilmd - Markdown as a Database for Agents
+
+This skill provides the agent with the lilmd tool for efficient management of large markdown files. lilmd allows the agent to:
+
+- Read specific sections of large markdown files without loading the entire file
+- Navigate using hierarchical selectors (e.g., "Section > Subsection")
+- Extract specific content using pattern matching
+- Write and append to specific sections without overwriting the entire file
+- Maintain state across calls using the session_id parameter
+
+### How to Use lilmd
+### 5. Read the AGENTS.md file for agent instructions
+
+### 6. Review the Linear issues for the current status
+
+### 7. Read the GitHub Issues for open tasks
+
+### 8. Read the GitHub Actions workflows for CI/CD
+
+### 8. Read the CodeQL configuration for code scanning
+
+### 9. Read the Linear Production Hub project for milestone tracking
+
+### 9. lilmd - Markdown as a Database for Agents
+
+- **lilmd** allows the agent to efficiently read, write, and navigate large markdown files
+- **Installation**: `npm i -g lilmd` or `lilmd file.md` without installation
+- **Features**:
+  - Fast navigation using hierarchical selectors
+  - Complex section selectors (e.g., `Section > Subsection`)
+  - Link extraction from markdown files
+  - Can write, append, and remove entire sections
+  - **Must use `npx lilmd` or `node node_modules/.bin/lilmd` when not globally installed**
+- **Primary use cases**:
+  - Managing large markdown files (AGENTS.md, SKILLS.md, OPEN_WORK.md)
+  - Targeted updates without rewriting entire files
+  - Maintaining a knowledge base that accumulates over time
+  - Efficient reading of specific sections without loading the entire file
+
+### 9. When to Use lilmd
+
+- When SKILLS.md or AGENTS.md grows beyond 200 lines
+- When you need to make targeted updates without rewriting the entire file
+- When maintaining a knowledge base that accumulates over time
+- When you want to efficiently read specific sections without loading the entire file
+
+### 9. When to Use lilmd
+
+- When SKILLS.md or AGENTS.md grows beyond 200 lines
+- When you need to make targeted updates without rewriting the entire file
+- When you want to maintain a knowledge base that accumulates over time
+- When you want to efficiently read specific sections without loading the entire file
+EOF\n"
+
+#### Installation
+```bash
+npm i -g lilmd
+# or use without installing:
+# lilmd file.md
+# or: lilmd file.md
+```
+
+#### Key Commands
+
+**Read a section:**
+```
+lilmd file.md "# Section Title"
+```
+or
+```
+lilmd file.md "Section > Subsection"
+```
+
+**Write to a section:**
+```bash
+lilmd file.md --write "Section Title" "New content here"
+```
+
+**List all headings:**
+```
+lilmd file.md
+```
+Shows file overview and table of contents with heading levels.
+
+### When to Use lilmd
+
+- **Large file management**: When SKILLS.md or other documentation files grow beyond 1000 lines
+- **Targeted updates**: When you need to modify specific sections without rewriting the entire file
+- **Knowledge base management**: When the agent needs to maintain a knowledge base that grows over time
+- **Quick reading**: When you need to quickly check specific sections without loading the entire file
+
+### Example Use Cases
+
+1. **Update AGENTS.md after this session**:
+   ```bash
+   lilmd AGENTS.md "Production Guidelines" "Added 11 new production guidelines and updated AGENTS.md references"
+   
+2. **Read AGENTS.md section**:
+   ```
+   lilmd AGENTS.md "Production Guidelines"
+   ```
+3. **List all headings in AGENTS.md**:
+   ```
+   lilmd AGENTS.md
+   ```
+   Shows the table of contents with heading levels and line numbers.
+
+### When to Use This Skill
+
+- When SKILLS.md or AGENTS.md grows beyond 200 lines
+- When you need to make targeted updates without rewriting the entire file
+- When you want to maintain a knowledge base that accumulates over time
+- When you want to efficiently read specific sections without loading the entire file
+
+### Integration with AGENTS.md
+
+The AGENTS.md file now references SKILLS.md, and lilmd can be used to:
+- Read specific sections of AGENTS.md without loading the entire file
+- Update specific sections of AGENTS.md without rewriting the entire file
+- Maintain a changelog or history of AGENTS.md changes
+
+### When to Use This Skill
+
+- When AGENTS.md or SKILLS.md grows beyond 200 lines
+- When you need to make targeted updates without rewriting the entire file
+- When you want to maintain a knowledge base that accumulates over time
+- When you want to efficiently read specific sections without loading the entire file
+EOF\n", ""]
 - Always check success flag
 
 ### GitHub (Active)
