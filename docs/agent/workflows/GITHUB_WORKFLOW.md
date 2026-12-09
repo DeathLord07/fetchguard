@@ -2,13 +2,20 @@
 
 For file and directory placement—including when a new top-level directory is justified—follow the [repository structure and file placement policy](../reference/REPOSITORY_STRUCTURE.md). When a change alters agent-document paths or repository layout, agents are expected to synchronize the structure reference, [agent index](../INDEX.md), and affected links in the same task.
 
-## Branch Safety
-- Do not commit or push directly to `main` or `development`.
-- Use a task-specific branch based on the latest intended base-branch commit.
-- Fetch the latest branch head before creating a task branch; do not rely on a remembered SHA.
+## Branch Safety and Authorization
+- Never work directly on `main` or `development`; create a task-specific branch from the latest intended base-branch commit.
+- Fetch the current branch head and current file contents before making repository changes. Do not rely on remembered SHAs or stale file copies.
+- Do not commit or push any branch unless the user explicitly authorizes that operation. A request to edit files does not by itself authorize a commit or push.
+- Do not create a pull request, merge, close issues, change issue content, or promote branches unless the user explicitly authorizes that specific operation.
+- The maintainer alone controls promotion from `development` to `main`.
 - Review the full diff and run relevant checks before proposing a change.
-- Push, open a pull request, merge, or promote a branch only when explicitly authorized by the maintainer.
-- The maintainer controls promotion from `development` to `main`.
+
+## Local and Hosted GitHub Access
+- Discover the current harness capabilities before choosing a workflow; do not assume that a hosted connector is available to a local IDE agent.
+- When an authenticated GitHub integration is exposed, read its tool descriptions and schemas and verify permissions before use.
+- When no GitHub connector is exposed, use local Git for branch and diff operations. Use the GitHub CLI (`gh`) for remote issues, pull requests, and Actions only when it is installed and authenticated; verify with `gh auth status` and inspect command help before mutations.
+- If `gh` is unavailable or unauthenticated, continue with safe local work where possible and report which remote operations cannot be performed. Never claim a remote mutation succeeded without verifying it.
+- Do not transmit private repository contents to third-party services or models without authorization.
 
 ## Source of Truth
 The files under `.github/workflows/` define the actual GitHub Actions workflows. Inspect those files before documenting triggers, permissions, jobs, matrix versions, release behavior, or required checks. This document does not assert that a particular workflow is enabled or currently passing.
