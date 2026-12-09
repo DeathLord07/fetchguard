@@ -15,6 +15,13 @@
 ### Before Starting Work
 
 1. **Read CONTEXT.md** to understand the current project state
+1. **Read CONTEXT.md** to understand the current project state
+2. **Review plan.md** for the roadmap and milestones
+3. **Check the STANDARD.md file** for production standards
+4. **Review the Linear issues** for the current status
+5. **Review the GitHub Issues** for open tasks
+6. **Run the multi-phase stability test** (test_stability.py) to verify feature stability
+7. **Review the GitHub PRs** for pending changes
 2. **Review plan.md** for the roadmap and milestones
 3. **Check the STANDARD.md file** for production standards
 4. **Review the Linear issues** for the current status
@@ -33,6 +40,13 @@
 10. **Review the Linear Production Hub project** for milestone tracking
 
 ### Working
+1. **Update the Linear issues** with progress
+2. **Update the GitHub Issues** as work is completed
+3. **Run the multi-phase stability test** (test_stability.py) to verify stability
+4. **Add new tests** for new functionality
+5. **Update the documentation** as needed
+6. **Commit and push** changes to the GitHub repository
+7. **Update the Linear issues** with progress
 
 1. **Follow the project's coding style and conventions**
 2. **Adhere to the security standards** outlined in the `STANDARD.md` file and `SECURITY.md`
