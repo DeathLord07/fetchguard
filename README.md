@@ -138,7 +138,7 @@ JSON reports provide versioned, machine-readable results. Their exact schema sho
 
 The `fetch` command supports:
 
-- Connection and read timeout configuration
+- Configurable socket timeout (the current urllib transport applies the stricter of the configured connect/read values; independent phase-specific timeouts are not yet implemented)
 - Maximum download size limits
 - TLS certificate verification
 - Redirect reporting
@@ -148,7 +148,7 @@ The `fetch` command supports:
 - Verification before the download is finalized
 - No automatic execution or extraction
 
-Review URL credentials and sensitive query parameters before using FetchGuard with private resources.
+URL user-info is rejected. Credential-like query parameters are redacted in reports; avoid placing secrets in URLs.
 
 ## Repository Layout
 

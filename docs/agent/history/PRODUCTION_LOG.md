@@ -536,3 +536,15 @@
   - Confirmed wildcard matching was not end-anchored and download URL metadata retained unsanitized URL values.
   - Prepared fixes for checksum wildcard matching, inconclusive manifest exit semantics, and URL metadata redaction.
 - **Validation**: No tests or local commands were run; validation remains pending.
+
+
+### Date: 2026-12-10
+- **Event**: Implement first security remediation slice
+- **Branch**: `security/remediation-md-fixs`
+- **Actions**:
+  - Replaced direct writes to the requested download destination with same-directory temporary staging and final replacement only after transfer and optional digest verification.
+  - Added cleanup for failed downloads and preserved existing destinations on digest mismatch.
+  - Rejected non-HTTPS URLs and HTTPS-to-HTTP redirects.
+  - Kept the timeout limitation explicit: urllib currently uses one socket timeout, not independently enforced connect/read phases.
+  - Added focused regression tests for URL redaction and HTTPS policy; expanded checksum wildcard and UNKNOWN-exit tests in the preceding commit.
+- **Validation**: Not run; GitHub API edits do not provide local Python test execution.

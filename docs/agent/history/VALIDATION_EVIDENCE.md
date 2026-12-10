@@ -54,3 +54,10 @@ These are product-level distinctions, not validation failures:
 - **Commands run:** None. Repository source was inspected remotely; no local checkout or Python test execution was available in this step.
 - **Tests, lint, type checking, build, and runtime behavior:** Not run and therefore unverified.
 - **Remaining high-priority work:** atomic download staging/finalization, destination symlink/path handling, phase-aware timeouts, HTTPS redirect downgrade prevention, signature input bounds, and test/recognition coverage.
+
+
+## Remediation Update — 2026-12-10
+- **Branch:** `security/remediation-md-fixs`
+- **Changes:** Added fail-closed checksum-manifest aggregation and exit code 4; anchored wildcard matching; redacted URL user-info and credential-like query parameters; replaced direct destination writes with same-directory staging, optional digest verification before atomic replacement, cleanup, HTTPS-only URL validation, and HTTPS downgrade redirect rejection.
+- **Timeout limitation:** Python's current urllib transport uses a single socket timeout. The downloader applies the stricter configured connect/read value, but independent phase-specific timeouts and a total wall-clock deadline are not implemented. This is explicitly not considered resolved.
+- **Validation:** Changes were written through GitHub Git-data APIs. No local interpreter or test runner was available; tests, lint, type checks, package build, and runtime behavior remain unverified.

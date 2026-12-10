@@ -75,3 +75,15 @@ def test_parse_sha256sums_wildcard_requires_full_filename_match():
     matched, finding = parse_sha256sums(manifest, "release.zip.bak")
     assert matched is None
     assert finding is not None
+
+
+def test_sanitize_url_redacts_userinfo_and_signed_query():
+    from fetchguard.downloader import _sanitize_url
+
+    sanitized = _sanitize_url(
+        "https://user:password@example.test/file?X-Amz-Signature=abc&download=1"
+    )
+    assert "user" not in sanitized
+    assert "password" not in sanitized
+    assert "abc" not in sanitized
+    assert "download=1" in sanitized

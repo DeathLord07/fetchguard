@@ -155,3 +155,12 @@ def test_verify_missing_manifest_entry_is_nonzero_and_unknown(tmp_path):
         and finding["status"] == "unknown"
         for finding in report["findings"]
     )
+
+
+def test_fetch_requires_https(tmp_path):
+    destination = tmp_path / "download.bin"
+    result = run_fetchguard([
+        "fetch", "http://example.test/file", "--output", str(destination), "--json"
+    ])
+    assert result.returncode == 2
+    assert not destination.exists()
