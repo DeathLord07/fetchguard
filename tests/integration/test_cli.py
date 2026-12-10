@@ -129,3 +129,29 @@ def test_json_output():
         assert "result" in data
     finally:
         os.unlink(path)
+
+
+def test_verify_missing_manifest_entry_is_nonzero_and_unknown(tmp_path):
+    """Requested checksum evidence that is absent must not exit successfully."""
+    import hashlib
+
+    target = tmp_path / "payload.bin"
+    target.write_bytes(b"payload")
+    manifest = tmp_path / "SHA256SUMS"
+    manifest.write_text(
+        f"{hashlib.sha256(b'other').hexdigest()}  other.bin\\n",
+        encoding="utf-8",
+    )
+
+    result = run_fetchguard(
+        ["verify", str(target), "--checksums", str(manifest), "--json"]
+    )
+
+    assert result.returncode == 4
+    report = json.loads(result.stdout)
+    assert report["result"] == "incomplete"
+    assert any(
+        finding["code"] == "CHECKSUM_NOT_FOUND"
+        and finding["status"] == "unknown"
+        for finding in report["findings"]
+    )

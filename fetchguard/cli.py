@@ -41,6 +41,7 @@ EXIT_CODE_SUCCESS = 0
 EXIT_CODE_CHECK_FAIL = 1
 EXIT_CODE_OPERATION_ERROR = 2
 EXIT_CODE_USAGE_ERROR = 3
+EXIT_CODE_INCOMPLETE = 4
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -446,9 +447,15 @@ def do_verify(args):
             computed_digest=compute_sha256(str(file_path)),
             checksum_algorithm="sha256",
             findings=findings,
-            result=ReportResult.CHECKS_FAILED
-            if any(f.status == FindingStatus.FAIL for f in findings)
-            else ReportResult.CHECKS_PASSED,
+            result=(
+                ReportResult.CHECKS_FAILED
+                if any(f.status == FindingStatus.FAIL for f in findings)
+                else (
+                    ReportResult.INCOMPLETE
+                    if any(f.status == FindingStatus.UNKNOWN for f in findings)
+                    else ReportResult.CHECKS_PASSED
+                )
+            ),
         )
     else:
         # No digest or checksums supplied
@@ -585,12 +592,15 @@ def do_verify(args):
     else:
         print(render(report, format="human"))
 
-    # Map to exit code
+    # A requested checksum manifest that cannot establish a match is not success.
+    if args.checksums and report.result == ReportResult.INCOMPLETE:
+        sys.exit(EXIT_CODE_INCOMPLETE)
     if report.result == ReportResult.CHECKS_FAILED:
         sys.exit(EXIT_CODE_CHECK_FAIL)
     elif report.result == ReportResult.ERROR:
         sys.exit(EXIT_CODE_OPERATION_ERROR)
     elif report.result == ReportResult.INCOMPLETE:
+        # No integrity evidence requested remains an explicitly inconclusive success.
         sys.exit(EXIT_CODE_SUCCESS)
     else:
         sys.exit(EXIT_CODE_SUCCESS)

@@ -44,3 +44,13 @@ These are product-level distinctions, not validation failures:
 - Not run:
 - Evidence:
 ```
+
+
+## Static Source Review — 2026-12-10
+- **Target:** `md-fixs` at `a22c88e8fefe69154aeba4aeab685acf47b8f5a5`.
+- **Method:** Read-only GitHub API inspection of the pinned branch head and relevant source, tests, and agent documentation.
+- **Confirmed in current source:** checksum-manifest UNKNOWN findings were aggregated as CHECKS_PASSED; the CLI returned success for that requested-but-unmatched manifest; wildcard matching used an unanchored regular-expression match; download metadata retained raw URL user-info/query values in `final_url`; the downloader writes directly to the requested destination and does not use its connect/read timeout arguments.
+- **Changes prepared on a separate task branch:** anchor wildcard matching, preserve UNKNOWN for requested manifest checks, assign exit code 4 to requested-but-inconclusive manifest verification, and redact URL user-info plus credential-like query parameters in reported URL metadata.
+- **Commands run:** None. Repository source was inspected remotely; no local checkout or Python test execution was available in this step.
+- **Tests, lint, type checking, build, and runtime behavior:** Not run and therefore unverified.
+- **Remaining high-priority work:** atomic download staging/finalization, destination symlink/path handling, phase-aware timeouts, HTTPS redirect downgrade prevention, signature input bounds, and test/recognition coverage.

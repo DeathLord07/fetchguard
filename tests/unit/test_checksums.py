@@ -59,3 +59,19 @@ def test_parse_sha256sums_basic():
     assert isinstance(result, tuple), "Should return a tuple"
 
     os.unlink(testfile)
+
+
+def test_parse_sha256sums_wildcard_requires_full_filename_match():
+    """A wildcard must not match only a prefix of a longer filename."""
+    import hashlib
+
+    digest = hashlib.sha256(b"archive").hexdigest()
+    manifest = f"{digest}  *.zip\\n"
+
+    matched, finding = parse_sha256sums(manifest, "release.zip")
+    assert matched == digest
+    assert finding is None
+
+    matched, finding = parse_sha256sums(manifest, "release.zip.bak")
+    assert matched is None
+    assert finding is not None

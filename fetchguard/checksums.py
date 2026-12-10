@@ -87,11 +87,11 @@ def _filename_matches(manifest_entry: str, target: str) -> bool:
         return True
 
     pattern = re.escape(manifest_entry).replace(r"\*", ".*").replace(r"\?", ".")
-    if re.match(pattern, target, re.IGNORECASE):
+    if re.fullmatch(pattern, target, re.IGNORECASE):
         return True
 
-    pattern = re.escape(manifest_entry).replace(r"\*", ".*").replace(r"\?", ".")
-    return re.match(pattern, target_basename, re.IGNORECASE) is not None
+    pattern = re.escape(manifest_basename).replace(r"\*", ".*").replace(r"\?", ".")
+    return re.fullmatch(pattern, target_basename, re.IGNORECASE) is not None
 
 
 def verify_checksum(

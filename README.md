@@ -120,7 +120,7 @@ Run `fetchguard --help` or `fetchguard <command> --help` for command-specific op
 | `0` | Successful completion or inconclusive integrity verification |
 | `1` | A supplied check failed |
 | `2` | An operation or download error occurred |
-| `3` | Invalid input or usage |
+| `3` | Invalid input or usage |\n| `4` | Requested verification evidence was unavailable or inconclusive |
 
 ## JSON Output
 

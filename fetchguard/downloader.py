@@ -31,22 +31,37 @@ class DownloadSizeError(DownloadError):
 
 
 def _sanitize_url(url: str) -> str:
-    """Redact sensitive query parameters from a URL for safe logging/reporting."""
-    from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+    """Redact URL user-info and likely credential-bearing query parameters."""
+    from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
     parsed = urlparse(url)
-    sensitive_params = {"password", "token", "secret", "key", "auth", "passwd"}
-    query_params = parse_qs(parsed.query, keep_blank_values=False)
-    sanitized_params = {
-        key: value
-        for key, value in query_params.items()
-        if key.lower() not in sensitive_params
-    }
-    if not sanitized_params and query_params:
-        return urlunparse(parsed._replace(query=""))
+    hostname = parsed.hostname or ""
+    if ":" in hostname and not hostname.startswith("["):
+        hostname = f"[{hostname}]"
+    if parsed.port is not None:
+        hostname = f"{hostname}:{parsed.port}"
 
-    sanitized_query = urlencode(sanitized_params, doseq=True)
-    return urlunparse(parsed._replace(query=sanitized_query))
+    sensitive_fragments = (
+        "password", "passwd", "token", "secret", "auth", "signature",
+        "credential", "api_key", "access_key", "private_key",
+    )
+    sanitized_query = []
+    for key, value in parse_qsl(parsed.query, keep_blank_values=True):
+        normalized = key.lower().replace("-", "_")
+        sensitive = (
+            any(fragment in normalized for fragment in sensitive_fragments)
+            or normalized.startswith("x_amz_")
+            or normalized in {"sig", "key", "code"}
+        )
+        sanitized_query.append((key, "[REDACTED]" if sensitive else value))
+
+    return urlunparse(
+        parsed._replace(
+            netloc=hostname,
+            query=urlencode(sanitized_query, doseq=True),
+            fragment="",
+        )
+    )
 
 
 def _stream_to_tempfile(
@@ -56,7 +71,7 @@ def _stream_to_tempfile(
 ) -> Tuple[str, Dict[str, Any]]:
     """Stream an HTTP response to a temporary file."""
     metadata: Dict[str, Any] = {
-        "final_url": url,
+        "final_url": _sanitize_url(url),
         "redirect_chain": [],
         "status_code": None,
         "content_length": None,

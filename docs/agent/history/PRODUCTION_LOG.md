@@ -525,3 +525,14 @@
   - Confirmed the project-context skills link already points to the correct skills index.
 - **Files updated**: AGENTS.md, docs/agent/workflows/GITHUB_WORKFLOW.md, docs/agent/skills/INTEGRATION_DISCOVERY.md, docs/agent/skills/DOCUMENTATION.md, docs/agent/history/DECISIONS.md, docs/agent/reference/REPOSITORY_STRUCTURE.md
 - **Validation**: Re-fetched the updated branch files and manually reviewed the changed instructions and link targets. Automated Markdown lint, link validation, application tests, and CI were not run.
+
+
+### Date: 2026-12-10
+- **Event**: Begin evidence-backed security remediation on `md-fixs`
+- **Baseline**: `a22c88e8fefe69154aeba4aeab685acf47b8f5a5` (branch `md-fixs`)
+- **Actions**:
+  - Re-verified the requested branch head and inspected current source rather than relying on earlier branch reports.
+  - Confirmed the requested checksum-manifest UNKNOWN path could be reported as checks passed and exit successfully.
+  - Confirmed wildcard matching was not end-anchored and download URL metadata retained unsanitized URL values.
+  - Prepared fixes for checksum wildcard matching, inconclusive manifest exit semantics, and URL metadata redaction.
+- **Validation**: No tests or local commands were run; validation remains pending.
