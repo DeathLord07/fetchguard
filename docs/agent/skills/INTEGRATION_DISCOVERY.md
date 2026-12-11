@@ -12,7 +12,7 @@ Inspect the capabilities exposed by the current harness. For IDE/local agents, c
 ## How the Agent Uses This Integration
 1. Translate the task into capability needs.
 2. Inspect the live catalog for matching capabilities.
-3. Open the relevant service skill from SKILLS.md.
+3. Open the relevant service skill from [SKILLS.md](SKILLS.md).
 4. Read the exact tool description and input schema before calling it.
 5. Confirm connection and permissions are sufficient.
 6. Re-discover when task needs change; do not carry assumptions across environments or sessions.

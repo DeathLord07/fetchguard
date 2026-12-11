@@ -3,6 +3,7 @@
 Runs comprehensive tests to verify feature stability before marking complete.
 """
 import sys, os, tempfile, hashlib
+from termios import CEOF
 sys.path.insert(0, '/workspace')
 from fetchguard.filetypes import detect_format, V1_RECOGNITION_CATALOG, compare_extension_with_format
 from fetchguard.checksums import verify_checksum
@@ -106,4 +107,4 @@ if all_passed:
 else:
     print("OVERALL: SOME TESTS FAILED - Feature needs review")
 print("="*50)
-EOF
+CEOF

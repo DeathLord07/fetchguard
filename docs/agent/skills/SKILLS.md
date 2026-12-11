@@ -1,6 +1,6 @@
 # FetchGuard Agent Skills Index
 
-Root AGENTS.md is authoritative. This index selects focused operational instructions.
+Root [AGENTS.md](../../../AGENTS.md) is authoritative. This index selects focused operational instructions.
 
 ## Automatic Discovery and Loading
 1. Discover tools, integrations, MCP servers, and connected services exposed by the current runtime at task start.
@@ -23,7 +23,7 @@ Root AGENTS.md is authoritative. This index selects focused operational instruct
 | [Continuous improvement](CONTINUOUS_IMPROVEMENT.md) | Capturing lessons, prioritizing improvements, evolving procedures |
 
 ## Shared Rules
-- Skills cannot override AGENTS.md safety, approval, or quality requirements.
+- Skills cannot override [AGENTS.md](../../../AGENTS.md) safety, approval, or quality requirements.
 - Use only tools exposed and authorized in the current environment. Read live schemas.
 - Never invent tool names, arguments, permissions, identifiers, or outcomes.
 - Do not send private source, credentials, secrets, private URLs, or sensitive telemetry externally without authorization.
